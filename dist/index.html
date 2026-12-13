@@ -136,7 +136,7 @@ a{color:inherit}
 .ev.k-close{background:var(--k-close-soft);color:#6B3F8F}
 .ev.k-ongoing{background:var(--k-ongoing-soft);color:#8E3B5E}
 .ev.more{background:transparent;color:var(--muted);justify-content:center;font-size:.68rem}
-.span{display:flex;align-items:center;height:18px;min-width:0;border:0;padding:0 4px;margin:0 -7px;background:var(--k-ongoing-soft);color:#8E3B5E;font:inherit;font-size:.68rem;font-weight:700;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left}
+.span{display:flex;align-items:center;height:18px;min-width:0;border:0;padding:0 4px;margin:0 -10px;background:var(--k-ongoing-soft);color:#8E3B5E;font:inherit;font-size:.68rem;font-weight:700;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left}
 .span:hover{filter:brightness(.97)}
 .span.s{border-radius:8px 0 0 8px;margin-left:0;padding-left:7px}
 .span.e{border-radius:0 8px 8px 0;margin-right:0}
@@ -152,7 +152,7 @@ a{color:inherit}
   .ev{padding:3px;border-radius:6px;gap:0}
   .ev .n,.ev .t{display:none}
   .ev .ic{width:13px;height:13px}
-  .span{height:13px;font-size:0;padding:0;margin:0 -5px}
+  .span{height:13px;font-size:0;padding:0;margin:0 -8px}
   .span.s{margin-left:0}
   .span.e{margin-right:0}
   .span.se{margin:0}
@@ -664,6 +664,13 @@ function gcalLink(item, e){
   const text = item.title + "（" + e.info.label + "）";
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(text)+"&dates="+dates+"&details="+encodeURIComponent((item.note||"")+"\n\n出典: "+(location.href||""))+"&ctz=Asia/Tokyo";
 }
+// アイテム画像。未設定なら一次ソースの image_url を使う
+function itemImage(item){
+  if(item.image_url) return item.image_url;
+  const src = (item.sources || []).find(s => s && s.image_url);
+  return src ? src.image_url : null;
+}
+
 function openDetail(item, focusKind){
   const body = document.getElementById("detail-body");
   document.getElementById("detail-title").textContent = item.title;
@@ -671,11 +678,12 @@ function openDetail(item, focusKind){
   if(item.sales_type) badges.push('<span class="badge grey">'+esc(item.sales_type)+'</span>');
   if(item.location && item.location.area) badges.push('<span class="badge grey"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> '+esc(item.location.area)+'</span>');
   let html = '<div class="modal-badges">'+badges.join("")+'</div>';
-  // visual
-  if(item.image_url){
-    html += '<div class="visual"><img src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'のサムネイル" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;ph&quot;><span class=&quot;emoji&quot;></span>画像を読み込めません<span class=&quot;small&quot;>公式画像は登録後に表示</span></div>\'" /></div>';
+  // visual（item.image_url → 一次ソースの画像 の順に使用）
+  const imgUrl = itemImage(item);
+  if(imgUrl){
+    html += '<div class="visual"><img src="'+esc(imgUrl)+'" alt="'+esc(item.title)+'のサムネイル" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;ph&quot;><span class=&quot;emoji&quot;></span>画像を読み込めません<span class=&quot;small&quot;>公式画像は登録後に表示</span></div>\'" /></div>';
   } else {
-    html += '<div class="visual"><div class="ph"><span class="emoji"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></span>サムネイル未登録<span class="small">image_url に公式画像URLを設定すると表示されます</span></div></div>';
+    html += '<div class="visual"><div class="ph"><span class="emoji"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></span>サムネイル未登録<span class="small">image_url または一次ソースの image_url を設定すると表示されます</span></div></div>';
   }
   // schedule
   const rows = KIND_ORDER.map(k => {

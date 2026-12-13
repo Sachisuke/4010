@@ -70,7 +70,7 @@
   },
   "urls": { "official": "https://…", "store": "https://…", "ticket": null, "x": "https://…" },
   "sources": [
-    { "media": "公式X", "label": "告知内容", "url": "https://…", "checked_at": "2026-12-10" }
+    { "media": "公式X", "label": "告知内容", "url": "https://…", "checked_at": "2026-12-10", "image_url": "https://…" }
   ],
   "note": "備考",
   "updated_at": "2026-12-10"
@@ -83,6 +83,7 @@
 - イベント（`type: "event"`）で `start_date` と `end_date` の両方がある場合、会期中の毎日を「開催中」としてカレンダーに表示します（タイムラインは初日・最終日のみ）。
 - `type` は `goods`（商品）か `event`（イベント）。イベントは `location` を持てます。
 - `urls`（購入・申込）と `sources`（情報の根拠）は分けて管理します。
+- `sources[].image_url` は一次ソースの画像URLです。アイテムの `image_url` が未設定のとき、詳細モーダルのサムネイルに最初のソース画像が使われます。
 
 ## 管理画面（サイト上で更新）
 
