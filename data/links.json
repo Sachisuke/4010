@@ -8,9 +8,8 @@
       "description": "作品の公式発信源。新しい告知が出たらここに追加します。",
       "entries": [
         {
-          "label": "公式サイト",
-          "url": null,
-          "note": "特設ページ公開後に登録予定"
+          "label": "ドラマ公式サイト　テレ東［ドラマ24］",
+          "url": "https://www.tv-tokyo.co.jp/40madeni10/"
         },
         {
           "label": "公式X（旧Twitter）",
