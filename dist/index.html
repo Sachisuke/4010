@@ -318,7 +318,7 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
       </div>
       <div class="seg" role="group" aria-label="対象の切り替え" id="type-filter">
         <button data-type="all" aria-pressed="true">すべて</button>
-        <button data-type="goods" aria-pressed="false">グッズ・円盤・書籍</button>
+        <button data-type="goods" aria-pressed="false">グッズ・書籍</button>
         <button data-type="event" aria-pressed="false">イベント・コラボ</button>
       </div>
       <span class="grow"></span>
@@ -351,7 +351,7 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     <div class="toolbar">
       <div class="seg" role="group" aria-label="対象の切り替え" id="type-filter-2">
         <button data-type="all" aria-pressed="true">すべて</button>
-        <button data-type="goods" aria-pressed="false">グッズ・円盤・書籍</button>
+        <button data-type="goods" aria-pressed="false">グッズ・書籍</button>
         <button data-type="event" aria-pressed="false">イベント・コラボ</button>
       </div>
       <span class="grow"></span>
@@ -612,7 +612,7 @@ function renderTimeline(){
   const events = visibleEvents().filter(e => e.kind !== "ongoing" && e.day.startsWith(prefix));
   const el = document.getElementById("timeline");
   document.getElementById("list-count").textContent = events.length + "件";
-  if(!events.length){ el.innerHTML = '<div class="empty"><div class="big"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></div>この月に条件に合う予定がありません。月を変えるか、フィルターや検索語を変えてみてください。</div>'; return; }
+  if(!events.length){ el.innerHTML = '<div class="empty"><div class="big"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></div>予定はありません。</div>'; return; }
   const today = todayJST();
   let html = "";
   {
