@@ -26,19 +26,6 @@
           "note": ""
         }
       ]
-    },
-    {
-      "id": "sns",
-      "icon": "search",
-      "title": "SNSで探す",
-      "description": "公式アカウントがわからないときは検索から。",
-      "entries": [
-        {
-          "label": "Xで「40までにしたい10のこと」を検索",
-          "url": "https://x.com/search?q=40までにしたい10のこと&f=live",
-          "note": "最新順で表示"
-        }
-      ]
     }
   ]
 }
