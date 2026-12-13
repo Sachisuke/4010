@@ -1,6 +1,6 @@
 // index.html の __ITEMS__ / __LINKS__ に data/*.json を埋め込みます。
 // 使い方: node build.mjs   （JSONを編集したら毎回実行）
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,4 +40,5 @@ const docs = join(root, "docs");
 mkdirSync(docs, { recursive: true });
 writeFileSync(join(docs, "index.html"), out, "utf8");
 
+for (const dir of [dist, docs]) cpSync(join(root, "assets"), join(dir, "assets"), { recursive: true });
 console.log("✅ built: dist/index.html, docs/index.html  (items=" + items.items.length + ", links-groups=" + links.groups.length + ")");
