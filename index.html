@@ -225,7 +225,7 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 .visual{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,var(--accent-soft),var(--k-result-soft) 55%,var(--k-start-soft));display:grid;place-items:center;position:relative;border:1px solid var(--line)}
 .visual img{width:100%;height:100%;object-fit:cover;display:block}
 .visual .ph{text-align:center;color:#A34A63;font-weight:900}
-.visual .ph .emoji{display:block}
+.visual .ph .emoji{display:flex;justify-content:center}
 .visual .ph .emoji .ic-img{width:calc(1059px / 16);height:calc(704px / 16)} /* 元画像（1059x704）の1/16 */
 .visual .ph .small{font-size:.7rem;color:var(--muted);font-weight:700}
 .sched{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -698,7 +698,7 @@ function openDetail(item, focusKind){
   if(imgUrl){
     html += '<div class="visual"><img src="'+esc(imgUrl)+'" alt="'+esc(item.title)+'のサムネイル" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;ph&quot;><span class=&quot;emoji&quot;></span>画像を読み込めません<span class=&quot;small&quot;>公式画像は登録後に表示</span></div>\'" /></div>';
   } else {
-    html += '<div class="visual"><div class="ph"><span class="emoji"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></span>サムネイル未登録<span class="small">image_url または一次ソースの image_url を設定すると表示されます</span></div></div>';
+    html += '<div class="visual"><div class="ph"><span class="emoji"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></span>サムネイル未登録</div></div>';
   }
   // schedule
   const rows = KIND_ORDER.map(k => {
