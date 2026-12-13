@@ -23,6 +23,7 @@
   --k-open:#B08968; --k-open-soft:#EFE3D8;
   --k-end:#EF8A8A; --k-end-soft:#FFDDDD;
   --k-close:#B98FD9; --k-close-soft:#EEE1F9;
+  --k-ongoing:#D98BAE; --k-ongoing-soft:#FBE4EF;
   --r-lg:28px; --r-md:20px; --r-sm:14px; --r-pill:999px;
   --shadow:0 10px 30px -12px rgba(255,160,190,.40), 0 4px 12px -6px rgba(120,80,95,.12);
   --shadow-sm:0 4px 14px -8px rgba(120,80,95,.22);
@@ -131,6 +132,7 @@ a{color:inherit}
 .ev.k-result{background:var(--k-result-soft);color:#B4651A}
 .ev.k-open{background:var(--k-open-soft);color:#7A5230}
 .ev.k-close{background:var(--k-close-soft);color:#6B3F8F}
+.ev.k-ongoing{background:var(--k-ongoing-soft);color:#8E3B5E}
 .ev.more{background:transparent;color:var(--muted);justify-content:center;font-size:.68rem}
 @media (max-width:720px){
   .cal-cell{min-height:66px;padding:4px;border-radius:10px;gap:3px}
@@ -140,7 +142,7 @@ a{color:inherit}
   .ev{padding:3px;border-radius:6px;gap:0}
   .ev .n,.ev .t{display:none}
   .ev .ic{width:13px;height:13px}
-  .ev.k-start{background:var(--k-start-soft)} .ev.k-end{background:var(--k-end-soft)} .ev.k-result{background:var(--k-result-soft)} .ev.k-open{background:var(--k-open-soft)} .ev.k-close{background:var(--k-close-soft)}
+  .ev.k-start{background:var(--k-start-soft)} .ev.k-end{background:var(--k-end-soft)} .ev.k-result{background:var(--k-result-soft)} .ev.k-open{background:var(--k-open-soft)} .ev.k-close{background:var(--k-close-soft)} .ev.k-ongoing{background:var(--k-ongoing-soft)}
   .ev.more{display:none}
   .panel{padding:12px;border-radius:var(--r-md)}
 }
@@ -168,7 +170,7 @@ a.hl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .t-card.k-start{border-left-color:var(--k-start)} .t-card.k-end{border-left-color:var(--k-end)} .t-card.k-result{border-left-color:var(--k-result)} .t-card.k-open{border-left-color:var(--k-open)} .t-card.k-close{border-left-color:var(--k-close)}
 .t-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .t-kind{font-size:.72rem;font-weight:900;padding:2px 9px;border-radius:var(--r-pill)}
-.k-start .t-kind{background:var(--k-start-soft);color:#2F7A3A} .k-end .t-kind{background:var(--k-end-soft);color:#B23A3A} .k-result .t-kind{background:var(--k-result-soft);color:#B4651A} .k-open .t-kind{background:var(--k-open-soft);color:#7A5230} .k-close .t-kind{background:var(--k-close-soft);color:#6B3F8F}
+.k-start .t-kind{background:var(--k-start-soft);color:#2F7A3A} .k-end .t-kind{background:var(--k-end-soft);color:#B23A3A} .k-result .t-kind{background:var(--k-result-soft);color:#B4651A} .k-open .t-kind{background:var(--k-open-soft);color:#7A5230} .k-close .t-kind{background:var(--k-close-soft);color:#6B3F8F} .k-ongoing .t-kind{background:var(--k-ongoing-soft);color:#8E3B5E}
 .t-time{font-weight:900;font-size:.85rem;font-variant-numeric:tabular-nums}
 .t-title{font-weight:900;margin-top:2px;font-size:.95rem;overflow-wrap:anywhere}
 .t-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:.74rem;color:var(--muted)}
@@ -393,7 +395,8 @@ const KINDS = {
   entry_end:   { key: "end",    label: "締切",     icon: ic("hourglass"), cls: "k-end" },
   lottery_result: { key: "result", label: "当落発表", icon: ic("trophy"), cls: "k-result" },
   start_date:  { key: "open",   label: "発売・初日", icon: ic("calendar"), cls: "k-open" },
-  end_date:    { key: "close",  label: "最終日",   icon: ic("flag"), cls: "k-close" }
+  end_date:    { key: "close",  label: "最終日",   icon: ic("flag"), cls: "k-close" },
+  ongoing:     { key: "ongoing", label: "開催中",   icon: ic("calendar-check"), cls: "k-ongoing" }
 };
 const KIND_ORDER = ["entry_start","entry_end","lottery_result","start_date","end_date"];
 const WEEK = ["日","月","火","水","木","金","土"];
@@ -429,6 +432,21 @@ state.items.forEach(item => {
     if(!iso) return;
     allEvents.push({ item, kind:k, info:KINDS[k], iso, day: dayKey(iso), time: fmtTime(iso) });
   });
+});
+// 複数日開催のイベントは、初日と最終日の間の毎日を「開催中」として追加
+state.items.forEach(item => {
+  const sc = item.schedule || {};
+  if(item.type !== "event" || !sc.start_date || !sc.end_date) return;
+  const startDay = dayKey(sc.start_date);
+  const endDay = dayKey(sc.end_date);
+  const startD = new Date(startDay + "T00:00:00Z");
+  const endD = new Date(endDay + "T00:00:00Z");
+  if(endD <= startD) return;
+  if((endD - startD) / 864e5 > 366) return; // 異常な期間は無視
+  for(let cur = new Date(startD.getTime() + 864e5); cur < endD; cur = new Date(cur.getTime() + 864e5)){
+    const day = cur.toISOString().slice(0,10);
+    allEvents.push({ item, kind:"ongoing", info:KINDS.ongoing, iso: day + "T00:00:00+09:00", day, time: "" });
+  }
 });
 allEvents.sort((a,b) => a.iso.localeCompare(b.iso));
 
@@ -518,7 +536,7 @@ function renderHighlights(){
 
 // ---- timeline ----
 function renderTimeline(){
-  const events = visibleEvents();
+  const events = visibleEvents().filter(e => e.kind !== "ongoing"); // 会期中の毎日はカレンダーのみ
   const el = document.getElementById("timeline");
   document.getElementById("list-count").textContent = events.length + "件";
   if(!events.length){ el.innerHTML = '<div class="empty"><div class="big"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></div>条件に合う予定がありません。フィルターや検索語を変えてみてください。</div>'; return; }
@@ -567,10 +585,11 @@ function renderLinks(){
 }
 
 // ---- legend ----
+const LEGEND_KINDS = [...KIND_ORDER, "ongoing"];
 function renderLegend(){
-  document.getElementById("legend").innerHTML = KIND_ORDER.map(k => {
+  document.getElementById("legend").innerHTML = LEGEND_KINDS.map(k => {
     const info = KINDS[k]; const on = state.kinds.has(k);
-    const color = {start:"var(--k-start)",end:"var(--k-end)",result:"var(--k-result)",open:"var(--k-open)",close:"var(--k-close)"}[info.key];
+    const color = {start:"var(--k-start)",end:"var(--k-end)",result:"var(--k-result)",open:"var(--k-open)",close:"var(--k-close)",ongoing:"var(--k-ongoing)"}[info.key];
     return '<button data-kind="'+k+'" aria-pressed="'+on+'"><span class="dot" style="background:'+color+'"></span>'+info.icon+' '+info.label+'</button>';
   }).join("");
 }
