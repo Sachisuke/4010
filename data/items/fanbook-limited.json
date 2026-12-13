@@ -1,0 +1,27 @@
+{
+  "id": "fanbook-limited",
+  "type": "goods",
+  "category": "book",
+  "subcategory": "ファンブック",
+  "title": "公式ファンブック（限定版）",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "未定",
+  "location": null,
+  "schedule": {
+    "entry_start": null,
+    "entry_end": null,
+    "lottery_result": null,
+    "start_date": null,
+    "end_date": null
+  },
+  "urls": {
+    "official": null,
+    "store": null,
+    "ticket": null,
+    "x": null
+  },
+  "sources": [],
+  "note": "発売日・予約情報が発表されたら更新します。",
+  "updated_at": "2026-12-13"
+}

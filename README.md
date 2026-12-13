@@ -6,7 +6,7 @@
 
 ## できること
 
-- **カレンダー表示**：月間カレンダーに、予定の種類ごとに色分けしたバッジを表示（受付開始・締切・当落・発売/初日・最終日）
+- **カレンダー表示**：月間カレンダーに、予定の種類ごとに色分けしたバッジを表示（受付開始・締切・当落・発売/初日・開催中・最終日）
 - **タイムライン表示**：月別のリストで全予定を時系列に確認
 - **注目の予定**：7日以内の締切、開催中のイベント、日付未定のアイテムを上部にハイライト
 - **フィルター／検索**：商品・イベントの種別切り替え、予定の種類のオン・オフ、名前で検索
@@ -22,18 +22,19 @@
 .
 ├─ index.html          # テンプレート（__ITEMS__ / __LINKS__ にデータを埋め込む）
 ├─ build.mjs           # data/*.json を読み込み、検証して dist/ と docs/ に出力
+├─ admin.html          # 管理画面（GitHub API 経由でアイテムを追加・編集・削除）
 ├─ data/
-│  ├─ items.json       # 商品・イベントのデータ
+│  ├─ items/           # 商品・イベントのデータ（1アイテム = 1ファイル: <id>.json）
 │  └─ links.json       # 公式リンク集
-├─ dist/index.html     # ビルド成果物（データ埋め込み済み）
-├─ docs/index.html     # GitHub Pages 公開用（Settings → Pages → /docs）
-├─ .github/workflows/validate.yml  # push 時に JSON を検証してビルド
+├─ dist/               # ビルド成果物（index.html / admin.html / assets）
+├─ docs/               # GitHub Pages 公開用（Settings → Pages → /docs）
+├─ .github/workflows/validate.yml  # push 時にデータを検証し、dist/docs を再ビルドして自動コミット
 └─ .nojekyll           # GitHub Pages で Jekyll を無効化
 ```
 
 ## 使い方
 
-1. `data/items.json` または `data/links.json` を編集
+1. `data/items/<id>.json`（アイテムを追加するときはファイルを1つ増やす）または `data/links.json` を編集
 2. ビルド
 
    ```bash
@@ -47,7 +48,7 @@
 
 ## データ項目
 
-`items.json` の 1 件（商品・イベント共通スキーマ）：
+`data/items/<id>.json` の 1 件（商品・イベント共通スキーマ。ファイル名は `<id>.json`）：
 
 ```json
 {
@@ -79,8 +80,22 @@
 - `schedule` の日付は `YYYY-MM-DD` または `YYYY-MM-DDTHH:mm:ss+09:00`。未定は `null`。
 - 日付キーからカレンダーの予定を自動生成します：
   `entry_start`→受付開始 / `entry_end`→締切 / `lottery_result`→当落発表 / `start_date`→発売・初日 / `end_date`→最終日
+- イベント（`type: "event"`）で `start_date` と `end_date` の両方がある場合、会期中の毎日を「開催中」としてカレンダーに表示します（タイムラインは初日・最終日のみ）。
 - `type` は `goods`（商品）か `event`（イベント）。イベントは `location` を持てます。
 - `urls`（購入・申込）と `sources`（情報の根拠）は分けて管理します。
+
+## 管理画面（サイト上で更新）
+
+公開サイトの `admin.html`（例: `https://<user>.github.io/<repo>/admin.html`）から、アイテムの追加・編集・削除ができます。
+
+1. GitHub の fine-grained personal access token を作成（対象リポジトリの **Contents: Read and write** のみ許可）
+2. owner / repo / branch / トークンを入力して「読み込む」
+3. フォームで編集して「保存」または「削除」
+
+- 保存時は `data/items/<id>.json` が GitHub API 経由で直接更新されます。
+- トークンは `sessionStorage`（「この端末に保存」を選ぶと `localStorage`）にのみ保存し、api.github.com 以外へ送信しません。共用 PC では保存しないでください。
+- 保存後、GitHub Actions がサイトを再ビルドして自動コミットします（数十秒〜数分で公開サイトに反映）。
+- トークンを使わず、フォームの「JSONをダウンロード」でファイルを書き出すこともできます。
 
 ## 注意
 

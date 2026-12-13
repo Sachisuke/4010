@@ -1,0 +1,37 @@
+{
+  "id": "cafe-osaka",
+  "type": "event",
+  "category": "event",
+  "subcategory": "コラボカフェ",
+  "title": "コラボカフェ in 大阪",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "完全予約制",
+  "location": {
+    "area": "大阪",
+    "venue": "梅田 カフェ 2F"
+  },
+  "schedule": {
+    "entry_start": "2026-12-01T18:00:00+09:00",
+    "entry_end": "2026-12-10T23:59:00+09:00",
+    "lottery_result": null,
+    "start_date": "2026-12-10",
+    "end_date": "2027-01-15"
+  },
+  "urls": {
+    "official": "https://example.com/official/cafe-osaka",
+    "store": null,
+    "ticket": "https://example.com/ticket/cafe-osaka",
+    "x": null
+  },
+  "sources": [
+    {
+      "media": "プレスリリース",
+      "label": "コラボカフェ開催・予約受付のお知らせ",
+      "url": "https://example.com/source/cafe",
+      "checked_at": "2026-12-01"
+    }
+  ],
+  "note": "開催期間中の予約枠は随時開放。メニュー注文者限定の特典あり。",
+  "updated_at": "2026-12-10"
+}

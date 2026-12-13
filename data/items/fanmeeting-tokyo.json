@@ -1,0 +1,37 @@
+{
+  "id": "fanmeeting-tokyo",
+  "type": "event",
+  "category": "event",
+  "subcategory": "ファンミーティング",
+  "title": "ファンミーティング 2027 in 東京",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "抽選制",
+  "location": {
+    "area": "東京",
+    "venue": "有楽町 ホール"
+  },
+  "schedule": {
+    "entry_start": "2026-12-12T12:00:00+09:00",
+    "entry_end": "2026-12-19T23:59:00+09:00",
+    "lottery_result": "2026-12-24T18:00:00+09:00",
+    "start_date": "2027-01-17T17:00:00+09:00",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/fanmeeting",
+    "store": null,
+    "ticket": "https://example.com/ticket/fanmeeting",
+    "x": "https://example.com/x/fanmeeting"
+  },
+  "sources": [
+    {
+      "media": "公式X",
+      "label": "チケット先行抽選受付の告知",
+      "url": "https://example.com/source/x-fanmeeting",
+      "checked_at": "2026-12-12"
+    }
+  ],
+  "note": "申込はチケットサイトから。当落発表後に支払い期限があります。",
+  "updated_at": "2026-12-12"
+}

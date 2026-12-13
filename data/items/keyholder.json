@@ -1,0 +1,27 @@
+{
+  "id": "keyholder",
+  "type": "goods",
+  "category": "goods",
+  "subcategory": "キーホルダー",
+  "title": "ラバーキーホルダー（全4種）",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "通常販売",
+  "location": null,
+  "schedule": {
+    "entry_start": "2026-11-10",
+    "entry_end": "2026-11-30",
+    "lottery_result": null,
+    "start_date": "2026-12-12",
+    "end_date": null
+  },
+  "urls": {
+    "official": null,
+    "store": "https://example.com/shop/keyholder",
+    "ticket": null,
+    "x": null
+  },
+  "sources": [],
+  "note": "予約分が12月12日に発売。店頭販売分は在庫状況による。",
+  "updated_at": "2026-12-01"
+}

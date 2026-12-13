@@ -1,0 +1,34 @@
+{
+  "id": "comic-vol12",
+  "type": "goods",
+  "category": "book",
+  "subcategory": "コミックス",
+  "title": "原作コミックス 第12巻",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "通常版／特装版",
+  "location": null,
+  "schedule": {
+    "entry_start": "2026-12-01",
+    "entry_end": null,
+    "lottery_result": null,
+    "start_date": "2026-12-18",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/comic-12",
+    "store": "https://example.com/shop/comic-12",
+    "ticket": null,
+    "x": null
+  },
+  "sources": [
+    {
+      "media": "公式HP",
+      "label": "刊行ラインナップのお知らせ",
+      "url": "https://example.com/source/comic-12",
+      "checked_at": "2026-11-28"
+    }
+  ],
+  "note": "特装版は在庫限りの可能性あり。",
+  "updated_at": "2026-11-28"
+}

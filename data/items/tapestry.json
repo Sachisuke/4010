@@ -1,0 +1,34 @@
+{
+  "id": "tapestry",
+  "type": "goods",
+  "category": "goods",
+  "subcategory": "タペストリー",
+  "title": "B2タペストリー（キービジュアル）",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "数量限定",
+  "location": null,
+  "schedule": {
+    "entry_start": "2026-11-25",
+    "entry_end": "2026-12-18T23:59:00+09:00",
+    "lottery_result": null,
+    "start_date": "2026-12-27",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/tapestry",
+    "store": "https://example.com/shop/tapestry",
+    "ticket": null,
+    "x": null
+  },
+  "sources": [
+    {
+      "media": "公式HP",
+      "label": "数量限定グッズ販売のお知らせ",
+      "url": null,
+      "checked_at": "2026-11-25"
+    }
+  ],
+  "note": "なくなり次第終了。予約締切と在庫終了のどちらか早い方で受付終了。",
+  "updated_at": "2026-11-25"
+}

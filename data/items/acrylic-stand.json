@@ -1,0 +1,34 @@
+{
+  "id": "acrylic-stand",
+  "type": "goods",
+  "category": "goods",
+  "subcategory": "アクリルスタンド",
+  "title": "アクリルスタンド（描き下ろしイラスト）",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "受注生産",
+  "location": null,
+  "schedule": {
+    "entry_start": "2026-11-28T10:00:00+09:00",
+    "entry_end": "2026-12-15T23:59:00+09:00",
+    "lottery_result": null,
+    "start_date": "2026-12-25",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/acrylic-stand",
+    "store": "https://example.com/shop/acrylic-stand",
+    "ticket": null,
+    "x": null
+  },
+  "sources": [
+    {
+      "media": "公式X",
+      "label": "受注生産スタートの告知",
+      "url": "https://example.com/source/x-20261128",
+      "checked_at": "2026-12-11"
+    }
+  ],
+  "note": "受注生産のため、締切後の追加受付はありません。",
+  "updated_at": "2026-12-11"
+}

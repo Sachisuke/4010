@@ -1,13 +1,25 @@
 // index.html の __ITEMS__ / __LINKS__ に data/*.json を埋め込みます。
 // 使い方: node build.mjs   （JSONを編集したら毎回実行）
-import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 
-const items = read("data/items.json");
+// data/items/*.json を1件ずつ読み込み、1つの一覧にまとめる
+const itemDir = join(root, "data/items");
+const itemFiles = readdirSync(itemDir).filter(f => f.endsWith(".json")).sort();
+const rawItems = itemFiles.map(f => {
+  const it = JSON.parse(readFileSync(join(itemDir, f), "utf8"));
+  if (it.id + ".json" !== f) throw new Error("ファイル名と id が一致しません: " + f + " (id=" + it.id + ")");
+  return it;
+});
+rawItems.sort((a, c) => String(a.id).localeCompare(String(c.id)));
+const items = {
+  updated_at: rawItems.reduce((max, it) => (it.updated_at && it.updated_at > max ? it.updated_at : max), ""),
+  items: rawItems
+};
 const links = read("data/links.json");
 
 // 簡易バリデーション
@@ -40,5 +52,8 @@ const docs = join(root, "docs");
 mkdirSync(docs, { recursive: true });
 writeFileSync(join(docs, "index.html"), out, "utf8");
 
-for (const dir of [dist, docs]) cpSync(join(root, "assets"), join(dir, "assets"), { recursive: true });
-console.log("✅ built: dist/index.html, docs/index.html  (items=" + items.items.length + ", links-groups=" + links.groups.length + ")");
+for (const dir of [dist, docs]) {
+  cpSync(join(root, "assets"), join(dir, "assets"), { recursive: true });
+  cpSync(join(root, "admin.html"), join(dir, "admin.html"));
+}
+console.log("✅ built: dist/index.html, dist/admin.html, docs/index.html, docs/admin.html  (items=" + items.items.length + ", links-groups=" + links.groups.length + ")");

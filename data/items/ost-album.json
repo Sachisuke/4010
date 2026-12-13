@@ -1,0 +1,34 @@
+{
+  "id": "ost-album",
+  "type": "goods",
+  "category": "disc",
+  "subcategory": "CD",
+  "title": "オリジナル・サウンドトラック",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "初回限定盤あり",
+  "location": null,
+  "schedule": {
+    "entry_start": "2026-12-05T12:00:00+09:00",
+    "entry_end": "2027-01-10T23:59:00+09:00",
+    "lottery_result": null,
+    "start_date": "2027-02-04",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/ost",
+    "store": "https://example.com/shop/ost",
+    "ticket": null,
+    "x": null
+  },
+  "sources": [
+    {
+      "media": "プレスリリース",
+      "label": "サウンドトラック発売決定のお知らせ",
+      "url": "https://example.com/source/ost",
+      "checked_at": "2026-12-05"
+    }
+  ],
+  "note": "収録曲の一部は配信でも先行公開予定。",
+  "updated_at": "2026-12-05"
+}

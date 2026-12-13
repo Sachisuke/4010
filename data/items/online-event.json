@@ -1,0 +1,37 @@
+{
+  "id": "online-event",
+  "type": "event",
+  "category": "event",
+  "subcategory": "オンライン配信",
+  "title": "オンラインイベント（配信）",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "視聴チケット制",
+  "location": {
+    "area": "オンライン",
+    "venue": "配信プラットフォーム"
+  },
+  "schedule": {
+    "entry_start": "2026-12-16T20:00:00+09:00",
+    "entry_end": "2026-12-23T23:59:00+09:00",
+    "lottery_result": null,
+    "start_date": "2026-12-26T19:00:00+09:00",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/online-event",
+    "store": null,
+    "ticket": "https://example.com/ticket/online-event",
+    "x": null
+  },
+  "sources": [
+    {
+      "media": "公式HP",
+      "label": "オンラインイベント開催のお知らせ",
+      "url": "https://example.com/source/online-event",
+      "checked_at": "2026-12-13"
+    }
+  ],
+  "note": "アーカイブ配信あり（終了後1週間）。視聴にはチケット購入が必要です。",
+  "updated_at": "2026-12-13"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "popup-shibuya",
+  "type": "event",
+  "category": "event",
+  "subcategory": "ポップアップストア",
+  "title": "POP UP SHOP in 渋谷",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "入場無料",
+  "location": {
+    "area": "東京",
+    "venue": "渋谷 ギャラリー 5F"
+  },
+  "schedule": {
+    "entry_start": null,
+    "entry_end": null,
+    "lottery_result": null,
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-21"
+  },
+  "urls": {
+    "official": "https://example.com/official/popup-shibuya",
+    "store": null,
+    "ticket": null,
+    "x": "https://example.com/x/popup-shibuya"
+  },
+  "sources": [
+    {
+      "media": "公式X",
+      "label": "ポップアップストア開催の告知",
+      "url": "https://example.com/source/x-popup",
+      "checked_at": "2026-12-04"
+    }
+  ],
+  "note": "混雑時は入場整理券を配布する場合あり。ノベルティは数に限りあり。",
+  "updated_at": "2026-12-04"
+}

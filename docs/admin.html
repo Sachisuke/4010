@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>管理画面｜40までにしたい10のこと まとめ</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="assets/brand.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFF9FB; --surface:#FFFFFF; --ink:#43343A; --muted:#9C8790; --line:#F6DDE6;
+  --accent:#FFB0C8; --accent-2:#FFE3EE; --accent-ink:#6A2E44;
+  --ok:#2F7A3A; --warn:#B4651A; --ng:#B23A3A; --r:16px;
+  --font:"Zen Kurenaido","Hiragino Maru Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);line-height:1.7;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,170,195,.28) 1px, transparent 0);
+  background-size:22px 22px;
+}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 32px);margin:0 auto;padding:28px 0 60px}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+header.top img{width:40px;height:40px;object-fit:contain}
+header.top h1{font-size:1.25rem;margin:0}
+header.top .back{margin-left:auto;font-size:.85rem;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 10px 30px -18px rgba(255,160,190,.5);margin-bottom:18px}
+.panel h2{font-size:1.05rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.panel h3{font-size:.85rem;color:var(--muted);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700}
+label.field input,label.field select,label.field textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+label.field textarea{min-height:100px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
+label.check{flex-direction:row;align-items:center;gap:8px}
+button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .15s,transform .1s}
+button:hover{background:var(--accent-2)}
+button:active{transform:scale(.98)}
+button.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+button.danger{color:var(--ng);border-color:#F3C9C9}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.status{font-size:.82rem;min-height:1.4em;margin:10px 0 0}
+.status.ok{color:var(--ok)} .status.err{color:var(--ng)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#FFFDFE}
+.item .meta{min-width:0;flex:1}
+.item .title{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .id{display:block;font-size:.72rem;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+.badge{font-size:.68rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--accent-2);color:var(--accent-ink);margin-right:6px}
+.badge.event{background:#EFE3D8;color:#7A5230}
+.item .ops{display:flex;gap:6px;flex:none}
+details{margin-top:10px;font-size:.82rem;color:var(--muted)}
+details summary{cursor:pointer}
+code{background:#FFF3F8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.78rem}
+.hint{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+@media(max-width:600px){.item{flex-direction:column;align-items:stretch}.item .ops{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/brand.png" alt="" />
+    <h1>管理画面</h1>
+    <a class="back" href="index.html">← サイトに戻る</a>
+  </header>
+
+  <section class="panel">
+    <h2>🔑 接続設定</h2>
+    <div class="grid">
+      <label class="field">リポジトリ owner（ユーザー名）<input id="owner" placeholder="kazu2" autocomplete="off" /></label>
+      <label class="field">リポジトリ名<input id="repo" placeholder="sachi-matome" autocomplete="off" /></label>
+      <label class="field">ブランチ<input id="branch" value="main" autocomplete="off" /></label>
+      <label class="field">GitHub トークン（contents: write）<input id="token" type="password" autocomplete="off" placeholder="github_pat_..." /></label>
+    </div>
+    <label class="check"><input type="checkbox" id="remember" /> この端末にトークンを保存する（共用PCでは保存しないでください）</label>
+    <div class="row">
+      <button class="primary" id="connect">読み込む</button>
+      <button id="disconnect">切断</button>
+    </div>
+    <p class="status" id="status"></p>
+    <details>
+      <summary>トークンの作り方</summary>
+      <p>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens から作成し、対象リポジトリの <code>Contents: Read and write</code> のみを許可してください。トークンはこのブラウザから api.github.com 以外へは送信しません。</p>
+    </details>
+  </section>
+
+  <section class="panel" id="editor" hidden>
+    <h2 id="form-title">アイテム追加</h2>
+    <form id="form">
+      <div class="grid">
+        <label class="field">ID（英小文字・数字・-・_）<input id="f-id" required placeholder="popup-shibuya" /></label>
+        <label class="field">タイトル<input id="f-title" required /></label>
+        <label class="field">種別<select id="f-type"><option value="goods">商品</option><option value="event">イベント</option></select></label>
+        <label class="field">カテゴリ<input id="f-category" list="categories" placeholder="disc / book / goods / event" /></label>
+        <datalist id="categories"><option value="disc"></option><option value="book"></option><option value="goods"></option><option value="event"></option></datalist>
+        <label class="field">サブカテゴリ<input id="f-subcategory" placeholder="Blu-ray / コミックス / コラボカフェ など" /></label>
+        <label class="field">販売形態<input id="f-sales_type" placeholder="受注生産 / 抽選制 など" /></label>
+        <label class="field">画像URL<input id="f-image_url" placeholder="https://..." /></label>
+        <label class="field">画像クレジット<input id="f-image_credit" placeholder="©..." /></label>
+        <label class="field">会場エリア（イベント）<input id="f-area" placeholder="東京" /></label>
+        <label class="field">会場名（イベント）<input id="f-venue" placeholder="渋谷 ギャラリー 5F" /></label>
+      </div>
+
+      <h3>スケジュール（未定は空欄 / YYYY-MM-DD または YYYY-MM-DDTHH:mm:ss+09:00）</h3>
+      <div class="grid">
+        <label class="field">受付開始<input id="f-entry_start" placeholder="2026-11-20T10:00:00+09:00" /></label>
+        <label class="field">締切<input id="f-entry_end" placeholder="2026-12-20T23:59:00+09:00" /></label>
+        <label class="field">当落発表<input id="f-lottery_result" /></label>
+        <label class="field">発売日・開催初日<input id="f-start_date" /></label>
+        <label class="field">最終日<input id="f-end_date" /></label>
+      </div>
+
+      <h3>リンク</h3>
+      <div class="grid">
+        <label class="field">公式<input id="f-url-official" placeholder="https://..." /></label>
+        <label class="field">通販・購入<input id="f-url-store" /></label>
+        <label class="field">チケット<input id="f-url-ticket" /></label>
+        <label class="field">公式X<input id="f-url-x" /></label>
+      </div>
+
+      <h3>一次ソース（JSON配列）</h3>
+      <label class="field"><textarea id="f-sources" spellcheck="false" placeholder='[{"media":"公式X","label":"告知内容","url":"https://...","checked_at":"2026-12-10"}]'></textarea></label>
+      <p class="hint">media / label / url / checked_at を持つオブジェクトの配列です。</p>
+
+      <h3>備考</h3>
+      <label class="field"><textarea id="f-note" style="min-height:70px;font-family:var(--font);font-size:.85rem"></textarea></label>
+
+      <div class="row">
+        <button type="submit" class="primary" id="save">保存</button>
+        <button type="button" id="delete" class="danger" hidden>削除</button>
+        <button type="button" id="export">JSONをダウンロード</button>
+        <button type="button" id="new">+ 新規追加</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="list-panel" hidden>
+    <h2>📦 登録済みアイテム <span id="count"></span></h2>
+    <ul class="list" id="list"></ul>
+  </section>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const API = "https://api.github.com";
+const LS_KEY = "sachi-admin-settings";
+const TOKEN_KEY = "sachi-admin-token";
+let cfg = { owner: "", repo: "", branch: "main", token: "" };
+let items = new Map();
+let originalId = null;
+let busy = false;
+
+function esc(s){
+  const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => map[c]);
+}
+function today(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+function itemPath(id){ return "data/items/" + id + ".json"; }
+function setStatus(msg, ok){
+  const el = $("#status");
+  el.textContent = msg || "";
+  el.className = "status" + (ok === true ? " ok" : ok === false ? " err" : "");
+}
+function setBusy(v){
+  busy = v;
+  ["#connect", "#save", "#delete", "#new", "#export", "#disconnect"].forEach(s => { const el = $(s); if(el) el.disabled = v; });
+}
+
+function inferRepo(){
+  if(location.hostname.endsWith(".github.io")){
+    return { owner: location.hostname.split(".")[0], repo: location.pathname.split("/").filter(Boolean)[0] || "" };
+  }
+  return { owner: "", repo: "" };
+}
+
+function restoreSettings(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch(e) { saved = {}; }
+  const inferred = inferRepo();
+  cfg.owner = saved.owner || inferred.owner;
+  cfg.repo = saved.repo || inferred.repo;
+  cfg.branch = saved.branch || "main";
+  cfg.token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || "";
+  $("#owner").value = cfg.owner;
+  $("#repo").value = cfg.repo;
+  $("#branch").value = cfg.branch;
+  $("#token").value = cfg.token;
+  $("#remember").checked = !!localStorage.getItem(TOKEN_KEY);
+}
+
+async function api(method, path, body){
+  const headers = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if(cfg.token) headers["Authorization"] = "Bearer " + cfg.token;
+  const res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  if(!res.ok){
+    let msg = res.status + " " + res.statusText;
+    try { const j = await res.json(); if(j && j.message) msg = j.message; } catch(e) {}
+    throw new Error(msg);
+  }
+  if(res.status === 204) return null;
+  return res.json();
+}
+
+function decodeContent(b64){
+  const bin = atob((b64 || "").replace(/\s/g, ""));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function encodeContent(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+async function connect(){
+  cfg.owner = $("#owner").value.trim();
+  cfg.repo = $("#repo").value.trim();
+  cfg.branch = $("#branch").value.trim() || "main";
+  cfg.token = $("#token").value.trim();
+  if(!cfg.owner || !cfg.repo) return setStatus("owner と repo を入力してください", false);
+  if(!cfg.token) return setStatus("GitHub トークンを入力してください", false);
+  localStorage.setItem(LS_KEY, JSON.stringify({ owner: cfg.owner, repo: cfg.repo, branch: cfg.branch }));
+  if($("#remember").checked){ localStorage.setItem(TOKEN_KEY, cfg.token); sessionStorage.removeItem(TOKEN_KEY); }
+  else { sessionStorage.setItem(TOKEN_KEY, cfg.token); localStorage.removeItem(TOKEN_KEY); }
+  setBusy(true);
+  setStatus("読み込み中…");
+  try {
+    const repoPath = "/repos/" + cfg.owner + "/" + cfg.repo + "/contents/data/items?ref=" + encodeURIComponent(cfg.branch);
+    const entries = await api("GET", repoPath);
+    if(!Array.isArray(entries)) throw new Error("data/items が見つかりません");
+    const next = new Map();
+    for(const e of entries){
+      if(e.type !== "file" || !e.name.endsWith(".json")) continue;
+      const file = await api("GET", "/repos/" + cfg.owner + "/" + cfg.repo + "/contents/" + e.path + "?ref=" + encodeURIComponent(cfg.branch));
+      const data = JSON.parse(decodeContent(file.content));
+      next.set(data.id, { data, sha: file.sha });
+    }
+    items = next;
+    $("#editor").hidden = false;
+    $("#list-panel").hidden = false;
+    renderList();
+    setStatus(items.size + "件を読み込みました（" + cfg.owner + "/" + cfg.repo + " @ " + cfg.branch + "）", true);
+  } catch(err){
+    setStatus(err.message, false);
+  } finally { setBusy(false); }
+}
+
+function renderList(){
+  const rows = Array.from(items.values()).map(x => x.data).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  $("#count").textContent = rows.length + "件";
+  $("#list").innerHTML = rows.map(it => {
+    const isEvent = it.type === "event";
+    const cls = isEvent ? "badge event" : "badge";
+    const label = isEvent ? "イベント" : "商品";
+    return '<li class="item"><div class="meta"><span class="' + cls + '">' + label + '</span><span class="title">' + esc(it.title) + '</span><span class="id">' + esc(it.id) + '</span></div><div class="ops"><button data-edit="' + esc(it.id) + '">編集</button><button class="danger" data-del="' + esc(it.id) + '">削除</button></div></li>';
+  }).join("");
+}
+
+function fillForm(it){
+  const set = (id, v) => { $("#" + id).value = v == null ? "" : v; };
+  set("f-id", it.id); set("f-title", it.title); set("f-type", it.type || "goods");
+  set("f-category", it.category); set("f-subcategory", it.subcategory); set("f-sales_type", it.sales_type);
+  set("f-image_url", it.image_url); set("f-image_credit", it.image_credit);
+  set("f-area", it.location && it.location.area); set("f-venue", it.location && it.location.venue);
+  const s = it.schedule || {};
+  ["entry_start", "entry_end", "lottery_result", "start_date", "end_date"].forEach(k => set("f-" + k, s[k]));
+  const u = it.urls || {};
+  ["official", "store", "ticket", "x"].forEach(k => set("f-url-" + k, u[k]));
+  set("f-sources", JSON.stringify(it.sources || [], null, 2));
+  set("f-note", it.note);
+}
+
+function clearForm(){
+  originalId = null;
+  fillForm({ id: "", type: "goods", schedule: {}, urls: {}, sources: [] });
+  $("#form-title").textContent = "アイテム追加";
+  $("#delete").hidden = true;
+}
+
+function collect(){
+  const v = (id) => $("#" + id).value.trim();
+  const n = (id) => { const s = v(id); return s ? s : null; };
+  const id = v("f-id");
+  if(!/^[a-z0-9][a-z0-9_-]*$/.test(id)) throw new Error("ID は英小文字・数字・-・_ のみ使用できます");
+  if(!v("f-title")) throw new Error("タイトルは必須です");
+  let sources;
+  try { sources = JSON.parse($("#f-sources").value || "[]"); } catch(e) { throw new Error("ソースは正しい JSON 配列で入力してください"); }
+  if(!Array.isArray(sources)) throw new Error("ソースは配列で入力してください");
+  const schedule = {};
+  ["entry_start", "entry_end", "lottery_result", "start_date", "end_date"].forEach(k => {
+    const val = n("f-" + k);
+    if(val && !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)?)?$/.test(val)) throw new Error("日付形式が不正です: " + k + " = " + val);
+    schedule[k] = val;
+  });
+  const type = v("f-type");
+  const location = type === "event" && (v("f-area") || v("f-venue")) ? { area: v("f-area"), venue: v("f-venue") } : null;
+  return {
+    id, type, category: v("f-category"), subcategory: v("f-subcategory"), title: v("f-title"),
+    image_url: n("f-image_url"), image_credit: n("f-image_credit"),
+    sales_type: v("f-sales_type"), location, schedule,
+    urls: { official: n("f-url-official"), store: n("f-url-store"), ticket: n("f-url-ticket"), x: n("f-url-x") },
+    sources, note: v("f-note"), updated_at: today()
+  };
+}
+
+async function save(){
+  if(busy) return;
+  let item;
+  try { item = collect(); } catch(err){ return setStatus(err.message, false); }
+  if(items.has(item.id) && originalId !== item.id && !confirm("ID " + item.id + " は既に存在します。上書きしますか？")) return;
+  setBusy(true);
+  setStatus("保存中…");
+  try {
+    const existing = items.get(item.id);
+    const body = { message: "データ更新: " + item.id, content: encodeContent(JSON.stringify(item, null, 2) + "\n"), branch: cfg.branch };
+    if(existing) body.sha = existing.sha;
+    const res = await api("PUT", "/repos/" + cfg.owner + "/" + cfg.repo + "/contents/" + itemPath(item.id), body);
+    if(originalId && originalId !== item.id && items.has(originalId)){
+      const old = items.get(originalId);
+      await api("DELETE", "/repos/" + cfg.owner + "/" + cfg.repo + "/contents/" + itemPath(originalId), { message: "ID変更に伴う削除: " + originalId, sha: old.sha, branch: cfg.branch });
+      items.delete(originalId);
+    }
+    items.set(item.id, { data: item, sha: res.content.sha });
+    originalId = item.id;
+    renderList();
+    $("#delete").hidden = false;
+    $("#form-title").textContent = "アイテム編集: " + item.id;
+    setStatus("保存しました: " + item.id + "（公開サイトへの反映には GitHub Actions のビルドが必要です）", true);
+  } catch(err){
+    setStatus(err.message, false);
+  } finally { setBusy(false); }
+}
+
+async function remove(id){
+  if(busy) return;
+  const entry = items.get(id);
+  if(!entry) return;
+  if(!confirm("「" + entry.data.title + "」を削除しますか？")) return;
+  setBusy(true);
+  setStatus("削除中…");
+  try {
+    await api("DELETE", "/repos/" + cfg.owner + "/" + cfg.repo + "/contents/" + itemPath(id), { message: "データ削除: " + id, sha: entry.sha, branch: cfg.branch });
+    items.delete(id);
+    renderList();
+    if(originalId === id) clearForm();
+    setStatus("削除しました: " + id, true);
+  } catch(err){
+    setStatus(err.message, false);
+  } finally { setBusy(false); }
+}
+
+function exportJson(){
+  let item;
+  try { item = collect(); } catch(err){ return setStatus(err.message, false); }
+  const blob = new Blob([JSON.stringify(item, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (item.id || "item") + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("#connect").addEventListener("click", connect);
+$("#disconnect").addEventListener("click", () => {
+  sessionStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(TOKEN_KEY);
+  cfg.token = "";
+  $("#token").value = "";
+  items = new Map();
+  $("#editor").hidden = true;
+  $("#list-panel").hidden = true;
+  setStatus("切断しました");
+});
+$("#new").addEventListener("click", clearForm);
+$("#export").addEventListener("click", exportJson);
+$("#delete").addEventListener("click", () => { if(originalId) remove(originalId); });
+$("#form").addEventListener("submit", (ev) => { ev.preventDefault(); save(); });
+$("#list").addEventListener("click", (ev) => {
+  const edit = ev.target.closest("[data-edit]");
+  const del = ev.target.closest("[data-del]");
+  if(edit){
+    const id = edit.getAttribute("data-edit");
+    const entry = items.get(id);
+    if(entry){
+      fillForm(entry.data);
+      originalId = id;
+      $("#form-title").textContent = "アイテム編集: " + id;
+      $("#delete").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  } else if(del){
+    remove(del.getAttribute("data-del"));
+  }
+});
+
+restoreSettings();
+clearForm();
+</script>
+</body>
+</html>

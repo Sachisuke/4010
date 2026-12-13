@@ -1,0 +1,34 @@
+{
+  "id": "bluray-box-2027",
+  "type": "goods",
+  "category": "disc",
+  "subcategory": "Blu-ray",
+  "title": "ドラマ「40までにしたい10のこと」Blu-ray BOX",
+  "image_url": null,
+  "image_credit": null,
+  "sales_type": "初回生産限定版あり／店舗別特典あり",
+  "location": null,
+  "schedule": {
+    "entry_start": "2026-11-20T10:00:00+09:00",
+    "entry_end": "2026-12-20T23:59:00+09:00",
+    "lottery_result": null,
+    "start_date": "2027-01-21",
+    "end_date": null
+  },
+  "urls": {
+    "official": "https://example.com/official/bluray-box",
+    "store": "https://example.com/shop/bluray-box",
+    "ticket": null,
+    "x": "https://example.com/x/bluray-box"
+  },
+  "sources": [
+    {
+      "media": "公式X",
+      "label": "Blu-ray BOX 予約受付開始の告知",
+      "url": "https://example.com/source/x-20261120",
+      "checked_at": "2026-12-10"
+    }
+  ],
+  "note": "Amazon・楽天ブックス等で早期予約特典あり。締切が近いので注意。",
+  "updated_at": "2026-12-10"
+}
