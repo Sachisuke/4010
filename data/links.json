@@ -21,8 +21,28 @@
           "note": "アカウント名は確認でき次第登録"
         },
         {
-          "label": "リブレ　ビーボーイ",
+          "label": "原作レーベル　リブレ/ビーボーイ",
           "url": "https://www.b-boy.jp/special/yonjyu/"
+        }
+      ]
+    },
+    {
+      "id": "collab",
+      "icon": "star",
+      "title": "コラボ",
+      "description": "コラボイベント・グッズの公式ページ。",
+      "entries": [
+        {
+          "label": "サンシャインシティプリンスホテル",
+          "url": "https://www.princehotels.co.jp/sunshine/plan/contents/40madeni10/"
+        },
+        {
+          "label": "THEキャラCAFE",
+          "url": "https://www.the-chara.com/blog/?p=126183&utm_source=collabo_cafe_dot_com&utm_medium=collabo_cafe_dot_com&utm_campaign=collabo_cafe_dot_com&utm_id=collabo_cafe_dot_com"
+        },
+        {
+          "label": "TOWER RECORDS CAFE",
+          "url": "https://towershibuya.jp/news/2026/11/25/237888"
         }
       ]
     }
