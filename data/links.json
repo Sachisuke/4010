@@ -7,9 +7,21 @@
       "title": "公式",
       "description": "作品の公式発信源。新しい告知が出たらここに追加します。",
       "entries": [
-        { "label": "公式サイト", "url": null, "note": "特設ページ公開後に登録予定" },
-        { "label": "公式X（旧Twitter）", "url": null, "note": "アカウント名は確認でき次第登録" },
-        { "label": "原作レーベル", "url": null, "note": "" }
+        {
+          "label": "公式サイト",
+          "url": null,
+          "note": "特設ページ公開後に登録予定"
+        },
+        {
+          "label": "公式X（旧Twitter）",
+          "url": null,
+          "note": "アカウント名は確認でき次第登録"
+        },
+        {
+          "label": "原作レーベル",
+          "url": null,
+          "note": ""
+        }
       ]
     },
     {
@@ -18,28 +30,11 @@
       "title": "SNSで探す",
       "description": "公式アカウントがわからないときは検索から。",
       "entries": [
-        { "label": "Xで「40までにしたい10のこと」を検索", "url": "https://x.com/search?q=40までにしたい10のこと&f=live", "note": "最新順で表示" }
-      ]
-    },
-    {
-      "id": "shop",
-      "icon": "cart",
-      "title": "通販",
-      "description": "予約・購入は各ストアの商品ページから。",
-      "entries": [
-        { "label": "Amazon", "url": null },
-        { "label": "楽天ブックス", "url": null },
-        { "label": "アニメイト", "url": null }
-      ]
-    },
-    {
-      "id": "ticket",
-      "icon": "ticket",
-      "title": "チケット",
-      "description": "イベント申込はプレイガイドから。",
-      "entries": [
-        { "label": "イープラス", "url": null },
-        { "label": "ローソンチケット", "url": null }
+        {
+          "label": "Xで「40までにしたい10のこと」を検索",
+          "url": "https://x.com/search?q=40までにしたい10のこと&f=live",
+          "note": "最新順で表示"
+        }
       ]
     }
   ]

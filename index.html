@@ -332,7 +332,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     <section class="panel" aria-label="注目の予定">
       <div class="section-head">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> 注目の予定</h2>
-        <span class="sub" id="hl-base"></span>
       </div>
       <div class="hl-grid" id="highlights"></div>
     </section>
@@ -567,7 +566,6 @@ function renderCalendar(){
 // ---- highlights ----
 function renderHighlights(){
   const today = todayJST();
-  document.getElementById("hl-base").textContent = "基準日：" + fmtDate(today+"T00:00:00+09:00");
   const in7 = new Date(new Date(today+"T00:00:00+09:00").getTime() + 7*864e5).toISOString().slice(0,10);
   const events = allEvents.filter(e => itemMatches(e.item));
   const deadlines = events.filter(e => e.kind==="entry_end" && e.day >= today && e.day <= dayKey(in7+"T00:00:00+09:00"));
