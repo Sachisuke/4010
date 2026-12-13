@@ -247,7 +247,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
       <button class="tab" role="tab" id="tab-list" aria-controls="view-list" aria-selected="false" data-tab="list">タイムライン</button>
       <button class="tab" role="tab" id="tab-links" aria-controls="view-links" aria-selected="false" data-tab="links">公式リンク</button>
     </nav>
-    <button class="icon-btn" id="open-schema" aria-label="JSONデータ構造を見る" title="JSONデータ構造">{}&nbsp;</button>
   </div>
 </header>
 
@@ -345,18 +344,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     <button class="icon-btn close" id="detail-close" aria-label="閉じる">✕</button>
   </div>
   <div class="modal-body" id="detail-body"></div>
-</dialog>
-
-<dialog id="schema" aria-labelledby="schema-title" style="width:min(760px,100% - 24px);max-height:86vh;border:0;border-radius:var(--r-lg);padding:0;box-shadow:0 30px 80px -20px rgba(58,46,56,.45)">
-  <div class="modal-head">
-    <h2 id="schema-title">JSONデータ構造</h2>
-    <button class="icon-btn close" id="schema-close" aria-label="閉じる">✕</button>
-  </div>
-  <div class="modal-body">
-    <p style="font-size:.82rem;color:var(--muted);margin-top:0">商品とイベントを同じスキーマで管理します。<code>schedule</code> の各日付から、カレンダー上の予定を自動生成します。</p>
-    <pre id="schema-pre" style="background:#2B2330;color:#FFE9F0;padding:16px;border-radius:14px;overflow:auto;font-size:.74rem;line-height:1.6"></pre>
-    <p style="font-size:.78rem;color:var(--muted)">日付は <code>null</code>（未定）にするとカレンダーに出さず、「未定リスト」に回ります。時刻は <code>+09:00</code> 付きでJSTを明示します。</p>
-  </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -689,21 +676,6 @@ document.getElementById("main").addEventListener("click", ev => {
 
 document.getElementById("detail-close").addEventListener("click", () => detail.close());
 detail.addEventListener("click", ev => { if(ev.target === detail) detail.close(); });
-const schema = document.getElementById("schema");
-document.getElementById("open-schema").addEventListener("click", () => schema.showModal());
-document.getElementById("schema-close").addEventListener("click", () => schema.close());
-schema.addEventListener("click", ev => { if(ev.target === schema) schema.close(); });
-document.getElementById("schema-pre").textContent = JSON.stringify({
-  id: "bluray-box-2027", type: "goods | event", category: "disc | book | goods | event",
-  subcategory: "Blu-ray", title: "アイテム名", image_url: "https://…", image_credit: "©…",
-  sales_type: "受注生産 など", location: { area: "東京", venue: "会場名（イベント）" },
-  schedule: { entry_start: "2026-11-20T10:00:00+09:00", entry_end: "2026-12-20T23:59:00+09:00",
-               lottery_result: null, start_date: "2027-01-21", end_date: null },
-  urls: { official: "https://…", store: "https://…", ticket: "https://…", x: "https://…" },
-  sources: [{ media: "公式X", label: "告知内容", url: "https://…", checked_at: "2026-12-10" }],
-  note: "備考", updated_at: "2026-12-10"
-}, null, 2);
-
 // ---- boot ----
 document.getElementById("meta-updated").textContent = "📅 更新日：" + (EMBEDDED.items.updated_at || "--");
 document.getElementById("meta-count").textContent = "📦 登録：" + state.items.length + "件";
