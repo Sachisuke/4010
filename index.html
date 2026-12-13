@@ -365,7 +365,7 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 
   <div class="wrap" id="view-links" role="tabpanel" aria-labelledby="tab-links" hidden>
     <section class="panel">
-      <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 公式リンク集</h2><span class="sub" id="links-updated"></span></div>
+      <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 公式リンク集</h2></div>
       <div class="link-groups" id="link-groups"></div>
       <div class="disclaimer">当サイトはファンによる非公式のスケジュールまとめサイトです。最新・正確な情報は必ず公式サイトや公式SNSをご確認ください。リンク未登録の項目は確認でき次第更新します。</div>
     </section>
@@ -619,7 +619,6 @@ function renderTimeline(){
 // ---- links ----
 function renderLinks(){
   const L = state.links;
-  document.getElementById("links-updated").textContent = L.updated_at ? "更新日："+L.updated_at : "";
   document.getElementById("link-groups").innerHTML = (L.groups||[]).map(g =>
     '<div class="link-group"><h3>'+ic(g.icon||"link")+esc(g.title)+'</h3>'
     + (g.description?'<p class="desc">'+esc(g.description)+'</p>':'')
