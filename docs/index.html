@@ -225,7 +225,8 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 .visual{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,var(--accent-soft),var(--k-result-soft) 55%,var(--k-start-soft));display:grid;place-items:center;position:relative;border:1px solid var(--line)}
 .visual img{width:100%;height:100%;object-fit:cover;display:block}
 .visual .ph{text-align:center;color:#A34A63;font-weight:900}
-.visual .ph .emoji{font-size:2rem;display:block}
+.visual .ph .emoji{display:block}
+.visual .ph .emoji .ic-img{width:calc(1059px / 16);height:calc(704px / 16)} /* 元画像（1059x704）の1/16 */
 .visual .ph .small{font-size:.7rem;color:var(--muted);font-weight:700}
 .sched{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
 .sched li{display:flex;align-items:center;gap:10px;font-size:.85rem;padding:8px 12px;border-radius:12px;background:var(--surface-2)}
