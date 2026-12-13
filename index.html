@@ -173,7 +173,6 @@ a.hl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .hl-empty{font-size:.8rem;color:var(--muted);margin:0}
 /* timeline */
 .timeline{display:flex;flex-direction:column;gap:22px}
-.month-block h3{position:sticky;top:64px;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);margin:0 0 10px;padding:6px 0;font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px}
 .t-item{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;margin-bottom:10px}
 .t-date{font-weight:900;font-size:.78rem;color:var(--muted);text-align:right;padding-top:12px;font-variant-numeric:tabular-nums}
 .t-date .d{display:block;font-size:1.05rem;color:var(--ink)}
@@ -359,6 +358,14 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     </div>
     <section class="panel">
       <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 月別タイムライン</h2><span class="sub" id="list-count"></span></div>
+      <div class="cal-top">
+        <div class="cal-title"><span id="list-label"></span><small id="list-en"></small></div>
+        <div class="cal-nav">
+          <button class="pill" id="list-prev" aria-label="前の月"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> 前月</button>
+          <button class="pill accent" id="list-today">今月へ</button>
+          <button class="pill" id="list-next" aria-label="次の月">翌月 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+      </div>
       <div class="timeline" id="timeline"></div>
     </section>
   </div>
@@ -415,6 +422,7 @@ const state = {
   links: EMBEDDED.links,
   view: "cal",
   month: null,
+  listMonth: null,
   type: "all",
   query: "",
   kinds: new Set(Object.keys(KINDS)),
@@ -582,22 +590,33 @@ function renderHighlights(){
 }
 
 // ---- timeline ----
+function ensureListMonth(){
+  if(state.listMonth) return;
+  const t = jstParts(new Date().toISOString());
+  state.listMonth = { y: t.y, m: t.m };
+}
+function shiftListMonth(delta){
+  ensureListMonth();
+  let {y,m} = state.listMonth; m += delta;
+  if(m < 1){ m = 12; y--; } if(m > 12){ m = 1; y++; }
+  state.listMonth = { y, m };
+  renderTimeline();
+}
 function renderTimeline(){
-  const events = visibleEvents().filter(e => e.kind !== "ongoing"); // 会期中の毎日はカレンダーのみ
+  ensureListMonth();
+  const {y,m} = state.listMonth;
+  document.getElementById("list-label").textContent = y+"年"+m+"月";
+  document.getElementById("list-en").textContent = MONTH_EN[m-1]+" "+y;
+  const prefix = y+"-"+String(m).padStart(2,"0");
+  // 表示中の1か月分のみ。会期中の毎日はカレンダーのみ
+  const events = visibleEvents().filter(e => e.kind !== "ongoing" && e.day.startsWith(prefix));
   const el = document.getElementById("timeline");
   document.getElementById("list-count").textContent = events.length + "件";
-  if(!events.length){ el.innerHTML = '<div class="empty"><div class="big"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></div>条件に合う予定がありません。フィルターや検索語を変えてみてください。</div>'; return; }
-  const groups = new Map();
-  events.forEach(e => {
-    const p = jstParts(e.iso); const key = p.y+"-"+String(p.m).padStart(2,"0");
-    if(!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(e);
-  });
+  if(!events.length){ el.innerHTML = '<div class="empty"><div class="big"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></div>この月に条件に合う予定がありません。月を変えるか、フィルターや検索語を変えてみてください。</div>'; return; }
   const today = todayJST();
   let html = "";
-  for(const [key, list] of groups){
-    const [yy,mm] = key.split("-");
-    html += '<div class="month-block"><h3>'+yy+'年'+Number(mm)+'月 <span style="font-family:var(--font-en);font-size:.75rem;color:var(--muted)">'+MONTH_EN[Number(mm)-1]+'</span></h3>';
+  {
+    const list = events;
     list.forEach(e => {
       const past = e.day < today;
       const tags = [];
@@ -611,7 +630,6 @@ function renderTimeline(){
         + '<div class="t-meta">'+tags.join("")+'</div>'
         + '</button></div>';
     });
-    html += '</div>';
   }
   el.innerHTML = html;
 }
@@ -756,6 +774,9 @@ document.getElementById("legend").addEventListener("click", ev => {
 document.getElementById("cal-prev").addEventListener("click", () => { shiftMonth(-1); });
 document.getElementById("cal-next").addEventListener("click", () => { shiftMonth(1); });
 document.getElementById("cal-today").addEventListener("click", () => { state.month = null; ensureMonth(); renderCalendar(); });
+document.getElementById("list-prev").addEventListener("click", () => shiftListMonth(-1));
+document.getElementById("list-next").addEventListener("click", () => shiftListMonth(1));
+document.getElementById("list-today").addEventListener("click", () => { state.listMonth = null; renderTimeline(); });
 function shiftMonth(delta){
   ensureMonth();
   let {y,m} = state.month; m += delta;
