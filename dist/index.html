@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja" data-radius="soft">
+<!-- kind: software (site-kind software) / deal: hero=split, palette=brand(current colours), effect=silk-folds on hero frame, moments=line-carries-colour + letters-assemble, type=Zen Kurenaido (client specified) -->
+<html lang="ja" data-radius="soft" data-type="software" data-ground="sage">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>40までにしたい10のこと｜リリース＆予約カレンダー</title>
 <meta name="description" content="「40までにしたい10のこと」の関連商品・イベントの発売日、予約開始日、予約締切、チケット受付、当落発表、開催期間をカレンダーでまとめて確認できるファン非公式まとめサイトです。" />
+<meta name="page-type" content="software" />
+<meta name="site-kind" content="software" />
 <meta property="og:title" content="40までにしたい10のこと｜リリース＆予約カレンダー" />
 <meta property="og:description" content="予約開始・締切・発売日・開催初日・最終日をカレンダーとタイムラインで一覧。買い逃し防止のハイライト付き。" />
 <meta property="og:type" content="website" />
@@ -13,11 +16,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('mo-js','m-enter');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js" />
+<link rel="modulepreload" href="assets/moments/lib.js" />
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js" />
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js" />
 <style>
 :root{
   --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#FFF3F8;
-  --ink:#43343A; --muted:#9C8790; --line:#F6DDE6;
+  --ink:#43343A; --muted:#75606A; --line:#F6DDE6;
   --accent:#FFB0C8; --accent-soft:#FFE3EE; --on-accent:#6A2E44;
+  --p-bg:#FFFFFF; --p-surface:#FFF3F8; --p-ink:#43343A; --p-muted:#7C6A71; --p-accent:#2E7D46;
+  --font-display:"Zen Kurenaido","Hiragino Maru Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
+  --display-weight:400; --t-lead:1.12rem; --s-6:24px;
   --k-start:#7BC47F; --k-start-soft:#DCF5DD;
   --k-result:#F5A65B; --k-result-soft:#FFE8CE;
   --k-open:#B08968; --k-open-soft:#EFE3D8;
@@ -45,10 +56,11 @@ body{
 }
 h1,h2,h3,h4,.brand-title,.cal-title{font-family:var(--font-head)}
 a{color:inherit}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;border-radius:0 0 var(--r-sm) 0;z-index:100}
-.skip:focus{left:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.skip{position:fixed;left:8px;top:8px;transform:translateY(-220%);background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;border-radius:0 0 var(--r-sm) 0;z-index:100}
+.skip:focus{transform:none}
+:focus-visible{outline:3px solid #2E7D46;outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,calc(100% - 160px));margin-inline:auto}
+@media (max-width:720px){.wrap{width:calc(100% - 32px)}}
 /* header */
 .site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(255,249,251,.86);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:16px;padding:12px 0}
@@ -68,13 +80,43 @@ a{color:inherit}
 .icon-btn:active{transform:scale(.94)}
 @media (max-width:720px){
   .brand-sub{display:none}
-  .header-inner{gap:8px;padding:10px 0}
-  .tab{padding:8px 12px;font-size:.82rem}
+  .header-inner{gap:8px;padding:10px 0;flex-wrap:wrap}
+  .tabs{width:100%}
+  .tab{flex:1;padding:9px 8px;font-size:.82rem;min-height:44px;white-space:nowrap}
   .icon-btn{width:38px;height:38px}
 }
 /* hero */
-.hero{padding:16px 0 8px}
-.hero h1{margin:6px 0 8px;font-size:clamp(1.7rem,1.2rem + 2.2vw,2.7rem);line-height:1.3;font-weight:900;letter-spacing:.01em}
+.hero{padding:28px 0 18px}
+.hero-split{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:center}
+.hero-copy{min-width:0}
+.hero-visual{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line);min-height:340px;display:grid;place-items:center;background:var(--surface-2)}
+.hero-visual canvas{position:absolute;inset:0;pointer-events:none}
+.hero-visual img{position:relative;z-index:1;width:min(82%,520px);height:auto;object-fit:contain;transition:transform .35s ease}
+.hero-visual:hover img{transform:scale(1.02)}
+.hero-float{position:absolute;z-index:2;left:12%;bottom:20px;max-width:300px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;box-shadow:var(--shadow-sm)}
+.hero-float .ff-label{font-size:.72rem;font-weight:900;color:var(--k-end)}
+.hero-float .ff-title{font-size:.85rem;font-weight:900;line-height:1.4}
+.hero-float .ff-date{font-size:.75rem;font-weight:700;color:var(--muted)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:var(--r-pill);font-weight:900;font-size:.9rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .12s,background .15s}
+.hero-cta a:hover{background:var(--surface-2)}
+.hero-cta a:active{transform:scale(.97)}
+.hero-cta a.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero [data-enter]{animation:heroIn .7s ease both}
+.hero [data-enter="2"]{animation-delay:.12s}
+.hero [data-enter="3"]{animation-delay:.24s}
+@media (max-width:820px){
+  .hero-split{grid-template-columns:1fr}
+  .hero-visual{min-height:280px}
+  .hero-float{left:12px;right:12px;bottom:12px;max-width:none}
+}
+.statement{padding:56px 0 8px;text-align:left}
+.statement .mo-la__type{color:var(--ink);font-size:clamp(2.6rem,9vw,6.5rem);line-height:1.15;margin:0}
+.statement .mo-la__sub{font-size:1.05rem;color:var(--muted);margin-top:16px;max-width:52ch}
+.moment-lc{--accent:#2E7D46}
+.hero h1{margin:6px 0 8px;font-size:clamp(1.55rem,1.05rem + 1.5vw,2.35rem);line-height:1.35;font-weight:900;letter-spacing:.01em}
+.hero h1 .nw{white-space:nowrap}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .hero h1{background:linear-gradient(100deg,#6CC06F 0%,#2E7D46 55%,#9AD98F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
@@ -123,7 +165,7 @@ a{color:inherit}
 .cal-dow{text-align:center;font-weight:900;font-size:.78rem;padding:6px 0;color:var(--muted)}
 .cal-dow.sun{color:var(--k-end)} .cal-dow.sat{color:var(--k-open)}
 .cal-cell{min-height:104px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0;transition:background .15s}
-.cal-cell.other{opacity:.5}
+.cal-cell.other .cal-date{color:var(--muted)}
 .cal-cell.today{box-shadow:0 0 0 2.5px var(--accent) inset;background:var(--surface-2)}
 .cal-date{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:.82rem;line-height:1}
 .cal-date .num{width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
@@ -131,16 +173,16 @@ a{color:inherit}
 .ev{display:flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;line-height:1.3;padding:2px 6px;border-radius:8px;cursor:pointer;border:0;text-align:left;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:inherit;transition:transform .1s,filter .15s}
 .ev:hover{filter:brightness(.97)}
 .ev:active{transform:scale(.98)}
-.ev .t{opacity:.75;font-variant-numeric:tabular-nums;flex:none}
+.ev .t{font-variant-numeric:tabular-nums;flex:none}
 .ev .n{overflow:hidden;text-overflow:ellipsis}
-.ev.k-start{background:var(--k-start-soft);color:#2F7A3A}
-.ev.k-end{background:var(--k-end-soft);color:#B23A3A}
-.ev.k-result{background:var(--k-result-soft);color:#B4651A}
-.ev.k-open{background:var(--k-open-soft);color:#7A5230}
-.ev.k-close{background:var(--k-close-soft);color:#6B3F8F}
-.ev.k-ongoing{background:var(--k-ongoing-soft);color:#8E3B5E}
+.ev.k-start{background:var(--k-start-soft);color:#1E5C28}
+.ev.k-end{background:var(--k-end-soft);color:#8E1F1F}
+.ev.k-result{background:var(--k-result-soft);color:#7A4410}
+.ev.k-open{background:var(--k-open-soft);color:#5C3A1E}
+.ev.k-close{background:var(--k-close-soft);color:#4E2A6B}
+.ev.k-ongoing{background:var(--k-ongoing-soft);color:#6E2440}
 .ev.more{background:transparent;color:var(--muted);justify-content:center;font-size:.68rem}
-.span{display:flex;align-items:center;height:18px;min-width:0;border:0;padding:0 4px;margin:0 -10px;background:var(--k-ongoing-soft);color:#8E3B5E;font:inherit;font-size:.68rem;font-weight:700;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left}
+.span{display:flex;align-items:center;height:18px;min-width:0;border:0;padding:0 4px;margin:0 -10px;background:var(--k-ongoing-soft);color:#6E2440;font:inherit;font-size:.68rem;font-weight:700;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left}
 .span:hover{filter:brightness(.97)}
 .span.s{border-radius:8px 0 0 8px;margin-left:0;padding-left:7px}
 .span.e{border-radius:0 8px 8px 0;margin-right:0}
@@ -188,7 +230,7 @@ a.hl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .t-card.k-start{border-left-color:var(--k-start)} .t-card.k-end{border-left-color:var(--k-end)} .t-card.k-result{border-left-color:var(--k-result)} .t-card.k-open{border-left-color:var(--k-open)} .t-card.k-close{border-left-color:var(--k-close)}
 .t-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .t-kind{font-size:.72rem;font-weight:900;padding:2px 9px;border-radius:var(--r-pill)}
-.k-start .t-kind{background:var(--k-start-soft);color:#2F7A3A} .k-end .t-kind{background:var(--k-end-soft);color:#B23A3A} .k-result .t-kind{background:var(--k-result-soft);color:#B4651A} .k-open .t-kind{background:var(--k-open-soft);color:#7A5230} .k-close .t-kind{background:var(--k-close-soft);color:#6B3F8F} .k-ongoing .t-kind{background:var(--k-ongoing-soft);color:#8E3B5E}
+.k-start .t-kind{background:var(--k-start-soft);color:#1E5C28} .k-end .t-kind{background:var(--k-end-soft);color:#8E1F1F} .k-result .t-kind{background:var(--k-result-soft);color:#7A4410} .k-open .t-kind{background:var(--k-open-soft);color:#5C3A1E} .k-close .t-kind{background:var(--k-close-soft);color:#4E2A6B} .k-ongoing .t-kind{background:var(--k-ongoing-soft);color:#6E2440}
 .t-time{font-weight:900;font-size:.85rem;font-variant-numeric:tabular-nums}
 .t-title{font-weight:900;margin-top:2px;font-size:.95rem;overflow-wrap:anywhere}
 .t-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:.74rem;color:var(--muted)}
@@ -257,6 +299,18 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 .site-footer p{margin:4px 0;max-width:70ch}
 .site-footer code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.72rem}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media (max-width:900px){
+  .header-inner{flex-wrap:wrap}
+  .tabs{width:100%}
+  .tab{flex:1;white-space:nowrap;min-height:44px}
+}
+@media (max-width:720px){
+  .hero h1 .nw{white-space:normal}
+  .hl-card li{flex-wrap:wrap}
+  .hl-link{white-space:normal;overflow:visible;text-overflow:clip;min-height:44px;display:inline-flex;align-items:center}
+  .hl-date{margin-left:0}
+}
+.search-label{display:block;flex-basis:100%;font-size:.78rem;font-weight:900;color:var(--ink);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -307,18 +361,31 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 </header>
 
 <main id="main">
-  <section class="hero wrap" id="top">
-    <h1>「40までにしたい10のこと」の<br /><span class="accent">発売日・予約締切・イベント</span>を一覧で。</h1>
-    <p>関連商品の発売日、予約開始、締切、当落発表、イベントの開催などをカレンダーにまとめました。<br />買い逃し防止のハイライトも上部に表示しています。</p>
-    <div class="hero-meta">
-      <span class="chip" id="meta-updated"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 更新日：--</span>
-      <span class="chip" id="meta-count"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> 登録：--</span>
+  <section class="hero wrap" id="top" data-enter>
+    <div class="hero-split">
+      <div class="hero-copy">
+        <h1 data-enter><span class="nw">「40までにしたい10のこと」の</span><br /><span class="accent">発売日・予約締切・イベント</span>を一覧で。</h1>
+        <p data-enter="2">関連商品の発売日、予約開始、締切、当落発表、イベントの開催などをカレンダーにまとめました。<br />買い逃し防止のハイライトも上部に表示しています。</p>
+        <div class="hero-meta" data-enter="3">
+          <span class="chip" id="meta-updated"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 更新日：--</span>
+          <span class="chip" id="meta-count"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> 登録：--</span>
+        </div>
+        <div class="hero-cta" data-enter="3">
+          <a class="primary" href="#highlights-panel">注目の予定を見る</a>
+          <a href="#cal-panel">カレンダーを見る</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-fx="silk-folds" data-fx-seed="11" data-enter="2">
+        <img src="assets/brand.png" alt="40までにしたい10のことのぬいぐるみ" />
+        <div class="hero-float" id="hero-float"><div class="ff-label">次の締切</div><div class="ff-title">読み込み中</div><div class="ff-date"></div></div>
+      </div>
     </div>
   </section>
 
   <div class="wrap" id="view-cal" role="tabpanel" aria-labelledby="tab-cal">
     <div class="toolbar">
       <div class="field">
+        <label class="search-label" for="search">商品・イベント名で検索</label>
         <span class="mag" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
         <input id="search" type="search" placeholder="商品・イベント名で検索" aria-label="商品・イベント名で検索" />
       </div>
@@ -332,14 +399,14 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 
     <div class="legend" id="legend" aria-label="予定の種類で絞り込み"></div>
 
-    <section class="panel" aria-label="注目の予定">
+    <section class="panel moment-lc" id="highlights-panel" aria-label="注目の予定" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}'>
       <div class="section-head">
         <h2><svg class="ic hl-star" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC06F"/><stop offset=".55" stop-color="#2E7D46"/><stop offset="1" stop-color="#9AD98F"/></linearGradient></defs><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.2-5.4-2.9-5.4 2.9 1-6.2L3.2 9.5l6.1-.9Z"/></svg> <span class="hl-title-text">注目の予定</span></h2>
       </div>
       <div class="hl-grid" id="highlights"></div>
     </section>
 
-    <section class="panel" aria-label="カレンダー">
+    <section class="panel" id="cal-panel" aria-label="カレンダー">
       <div class="cal-top">
         <div class="cal-title"><span id="cal-label"></span><small id="cal-en"></small></div>
         <div class="cal-nav">
@@ -350,6 +417,12 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
       </div>
       <div class="cal-grid" id="cal-dow" aria-hidden="true"></div>
       <div class="cal-weeks" id="cal-body"></div>
+    </section>
+
+    <section class="statement" data-moment="letters-assemble" aria-label="買い逃し防止">
+      <h2 class="mo-la__type">買い逃し防止。</h2>
+      <p class="mo-la__sub">予約締切と当落発表を、見落とす前にここで確認できます。</p>
+      <p><a class="pill accent" href="#cal-panel" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">カレンダーで締切を確認する</a></p>
     </section>
   </div>
 
@@ -817,6 +890,22 @@ detail.addEventListener("click", ev => { if(ev.target === detail) detail.close()
 document.getElementById("meta-updated").innerHTML = ic("calendar") + " 更新日：" + (EMBEDDED.items.updated_at || "--");
 document.getElementById("meta-count").innerHTML = ic("box") + " 登録：" + state.items.length + "件";
 renderDow(); renderLegend(); ensureMonth(); renderCalendar(); renderHighlights();
+(function(){
+  const t = todayJST();
+  const next = allEvents.filter(e => e.kind === "entry_end" && e.day >= t).sort((a,b) => a.iso.localeCompare(b.iso))[0];
+  const float = document.getElementById("hero-float");
+  if(!float) return;
+  if(next){
+    float.innerHTML = '<div class="ff-label">'+ic("hourglass")+' 次の締切</div><div class="ff-title">'+esc(next.item.title)+'</div><div class="ff-date">'+esc(fmtDate(next.iso))+(next.time ? " "+esc(next.time) : "")+'</div>';
+  } else {
+    float.innerHTML = '<div class="ff-label">締切</div><div class="ff-title">直近の締切はありません</div><div class="ff-date">日付未定の予定を確認してください</div>';
+  }
+})();
 </script>
+<script type="module">
+  import fx from './assets/effects/fx.js';
+  fx.mountAll(document, { bg:'#FFF3F8', surface:'#FFE3EE', ink:'#43343A', muted:'#9C8790', accent:'#EF7FA8', accentInk:'#6A2E44' });
+</script>
+<script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>
