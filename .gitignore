@@ -1,0 +1,16 @@
+# 依存・ビルド生成物
+node_modules/
+
+# エージェント／ツールの一時ファイル
+.ptc-repl-*.js
+.dsh-vision-router/
+.playwright-mcp/
+.taste-skill/
+shots/
+
+# OS・エディタ
+Thumbs.db
+.DS_Store
+*.log
+
+# 注意: dist/ と docs/ は GitHub Pages 公開用にコミットします

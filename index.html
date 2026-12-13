@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ja" data-radius="soft">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>40までにしたい10のこと｜リリース＆予約カレンダー</title>
+<meta name="description" content="「40までにしたい10のこと」の関連商品・イベントの発売日、予約開始日、予約締切、チケット受付、当落発表、開催期間をカレンダーでまとめて確認できるファン非公式まとめサイトです。" />
+<meta property="og:title" content="40までにしたい10のこと｜リリース＆予約カレンダー" />
+<meta property="og:description" content="予約開始・締切・発売日・開催初日・最終日をカレンダーとタイムラインで一覧。買い逃し防止のハイライト付き。" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#FFF9FB" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFF9FB; --surface:#FFFFFF; --surface-2:#FFF3F6;
+  --ink:#3A2E38; --muted:#8B7A87; --line:#F2DFE6;
+  --pink:#FF7A9E; --pink-soft:#FFE3EA;
+  --mint:#3EC9A7; --mint-soft:#DDF6EF;
+  --honey:#FFB84D; --honey-soft:#FFF0D8;
+  --sky:#5FA8F5; --sky-soft:#E2EFFD;
+  --coral:#FF6B81; --coral-soft:#FFE1E5;
+  --plum:#B07CC4; --plum-soft:#F3E8F7;
+  --r-lg:28px; --r-md:20px; --r-sm:14px; --r-pill:999px;
+  --shadow:0 10px 30px -12px rgba(255,122,158,.35), 0 4px 12px -6px rgba(58,46,56,.12);
+  --shadow-sm:0 4px 14px -8px rgba(58,46,56,.25);
+  --font-jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",system-ui,sans-serif;
+  --font-en:"Plus Jakarta Sans",var(--font-jp);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:var(--font-jp); line-height:1.75;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,122,158,.12) 1px, transparent 0);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0;background:var(--pink);color:#fff;padding:.6rem 1rem;border-radius:0 0 var(--r-sm) 0;z-index:100}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+/* header */
+.site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(255,249,251,.86);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-badge{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(140deg,var(--pink),var(--honey));box-shadow:var(--shadow-sm)}
+.brand-text{min-width:0}
+.brand-title{display:block;font-weight:900;font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{display:block;font-size:.72rem;color:var(--muted);font-family:var(--font-en);letter-spacing:.04em}
+.header-spacer{flex:1}
+.tabs{display:flex;gap:6px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);box-shadow:var(--shadow-sm)}
+.tab{border:0;background:transparent;font:inherit;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:var(--r-pill);cursor:pointer;color:var(--muted);transition:background .15s,color .15s,transform .1s}
+.tab:hover{background:var(--surface-2);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--pink);color:#fff}
+.tab:active{transform:scale(.97)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .12s,background .15s}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn:active{transform:scale(.94)}
+@media (max-width:720px){
+  .brand-sub{display:none}
+  .header-inner{gap:8px;padding:10px 0}
+  .tab{padding:8px 12px;font-size:.82rem}
+  .icon-btn{width:38px;height:38px}
+}
+/* hero */
+.hero{padding:34px 0 8px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;background:var(--pink-soft);color:#C2305C;border-radius:var(--r-pill);padding:6px 14px;font-weight:700;font-size:.8rem}
+.hero h1{margin:14px 0 8px;font-size:clamp(1.7rem,1.2rem + 2.2vw,2.7rem);line-height:1.3;font-weight:900;letter-spacing:.01em}
+.hero h1 .accent{background:linear-gradient(transparent 62%,var(--honey-soft) 62%)}
+.hero p{margin:0;color:var(--muted);max-width:62ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+/* view control */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 14px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px;box-shadow:var(--shadow-sm)}
+.seg button{border:0;background:transparent;font:inherit;font-weight:700;font-size:.88rem;padding:8px 16px;border-radius:var(--r-pill);cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.field{position:relative;display:flex;align-items:center}
+.field input{font:inherit;padding:10px 14px 10px 38px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);min-width:220px;box-shadow:var(--shadow-sm);color:var(--ink)}
+.field .mag{position:absolute;left:14px;pointer-events:none;opacity:.6}
+.toolbar .grow{flex:1}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.legend button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.8rem;font-weight:700;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);padding:6px 13px;cursor:pointer;color:var(--ink);opacity:.45;transition:opacity .15s,transform .1s}
+.legend button[aria-pressed="true"]{opacity:1}
+.legend button:active{transform:scale(.97)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px}
+.panel + .panel{margin-top:18px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.section-head h2{margin:0;font-size:1.12rem;font-weight:900;display:flex;align-items:center;gap:8px}
+.section-head .sub{font-size:.78rem;color:var(--muted);font-weight:700}
+/* calendar */
+.cal-top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.cal-title{font-size:1.25rem;font-weight:900;display:flex;align-items:baseline;gap:8px}
+.cal-title small{font-family:var(--font-en);font-weight:700;color:var(--muted);font-size:.8rem}
+.cal-nav{display:flex;gap:6px}
+.pill{border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:var(--r-pill);cursor:pointer;transition:background .15s,transform .1s}
+.pill:hover{background:var(--surface-2)}
+.pill:active{transform:scale(.97)}
+.pill.pink{background:var(--pink);color:#fff;border-color:transparent}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-dow{text-align:center;font-weight:900;font-size:.78rem;padding:6px 0;color:var(--muted)}
+.cal-dow.sun{color:var(--coral)} .cal-dow.sat{color:var(--sky)}
+.cal-cell{min-height:104px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0;transition:background .15s}
+.cal-cell.other{opacity:.5}
+.cal-cell.today{box-shadow:0 0 0 2.5px var(--pink) inset;background:var(--surface-2)}
+.cal-date{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:.82rem;line-height:1}
+.cal-date .num{width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cal-cell.today .cal-date .num{background:var(--pink);color:#fff}
+.ev{display:flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;line-height:1.3;padding:2px 6px;border-radius:8px;cursor:pointer;border:0;text-align:left;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:inherit;transition:transform .1s,filter .15s}
+.ev:hover{filter:brightness(.97)}
+.ev:active{transform:scale(.98)}
+.ev .t{opacity:.75;font-variant-numeric:tabular-nums;flex:none}
+.ev .n{overflow:hidden;text-overflow:ellipsis}
+.ev.k-start{background:var(--mint-soft);color:#177A63}
+.ev.k-end{background:var(--coral-soft);color:#B3263C}
+.ev.k-result{background:var(--honey-soft);color:#8A5A00}
+.ev.k-open{background:var(--sky-soft);color:#1C5FA8}
+.ev.k-close{background:var(--plum-soft);color:#6E3D84}
+.ev.more{background:transparent;color:var(--muted);justify-content:center;font-size:.68rem}
+@media (max-width:720px){
+  .cal-cell{min-height:66px;padding:4px;border-radius:10px;gap:3px}
+  .cal-dow{font-size:.68rem}
+  .cal-date{font-size:.72rem}
+  .cal-date .num{width:20px;height:20px}
+  .ev{font-size:0;padding:3px;border-radius:6px;gap:0}
+  .ev .n,.ev .t{display:none}
+  .ev::before{content:"";display:block;width:100%;height:6px;border-radius:99px;background:currentColor;opacity:.9}
+  .ev.k-start{background:var(--mint-soft)} .ev.k-end{background:var(--coral-soft)} .ev.k-result{background:var(--honey-soft)} .ev.k-open{background:var(--sky-soft)} .ev.k-close{background:var(--plum-soft)}
+  .ev.more{display:none}
+  .panel{padding:12px;border-radius:var(--r-md)}
+}
+/* highlights */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hl-card{border-radius:var(--r-md);padding:14px;border:1px solid var(--line);background:var(--surface-2);transition:transform .15s,box-shadow .15s;text-decoration:none;display:block;color:inherit}
+a.hl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.hl-card h3{margin:0 0 8px;font-size:.92rem;display:flex;align-items:center;gap:6px}
+.hl-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hl-card li{font-size:.8rem;display:flex;align-items:center;gap:8px;min-width:0}
+.hl-link{background:none;border:0;font:inherit;font-size:.8rem;font-weight:700;padding:0;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);min-width:0}
+.hl-link:hover{text-decoration:underline}
+.hl-date{margin-left:auto;flex:none;font-size:.72rem;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+.hl-empty{font-size:.8rem;color:var(--muted);margin:0}
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:22px}
+.month-block h3{position:sticky;top:64px;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);margin:0 0 10px;padding:6px 0;font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px}
+.t-item{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;margin-bottom:10px}
+.t-date{font-weight:900;font-size:.78rem;color:var(--muted);text-align:right;padding-top:12px;font-variant-numeric:tabular-nums}
+.t-date .d{display:block;font-size:1.05rem;color:var(--ink)}
+.t-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:var(--r-md);padding:12px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.t-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.t-card:active{transform:scale(.995)}
+.t-card.past{opacity:.55}
+.t-card.k-start{border-left-color:var(--mint)} .t-card.k-end{border-left-color:var(--coral)} .t-card.k-result{border-left-color:var(--honey)} .t-card.k-open{border-left-color:var(--sky)} .t-card.k-close{border-left-color:var(--plum)}
+.t-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.t-kind{font-size:.72rem;font-weight:900;padding:2px 9px;border-radius:var(--r-pill)}
+.k-start .t-kind{background:var(--mint-soft);color:#177A63} .k-end .t-kind{background:var(--coral-soft);color:#B3263C} .k-result .t-kind{background:var(--honey-soft);color:#8A5A00} .k-open .t-kind{background:var(--sky-soft);color:#1C5FA8} .k-close .t-kind{background:var(--plum-soft);color:#6E3D84}
+.t-time{font-weight:900;font-size:.85rem;font-variant-numeric:tabular-nums}
+.t-title{font-weight:900;margin-top:2px;font-size:.95rem;overflow-wrap:anywhere}
+.t-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:.74rem;color:var(--muted)}
+.t-meta .tag{background:var(--surface-2);border:1px solid var(--line);padding:1px 8px;border-radius:var(--r-pill);font-weight:700}
+@media (max-width:560px){
+  .t-item{grid-template-columns:56px minmax(0,1fr);gap:8px}
+  .t-date{font-size:.7rem}
+  .t-date .d{font-size:.95rem}
+}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .big{font-size:2rem;margin-bottom:8px}
+/* links view */
+.link-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.link-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-sm)}
+.link-group h3{margin:0 0 4px;font-size:1rem;display:flex;align-items:center;gap:8px}
+.link-group p.desc{margin:0 0 10px;font-size:.76rem;color:var(--muted)}
+.link-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.link-list a,.link-list .dead{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;text-decoration:none;padding:9px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);min-height:44px}
+.link-list a:hover{background:var(--pink-soft)}
+.link-list .dead{opacity:.55;cursor:default}
+.link-list .arrow{margin-left:auto;opacity:.6}
+.link-list .note{margin-left:auto;font-size:.68rem;font-weight:700;color:var(--muted)}
+.disclaimer{font-size:.76rem;color:var(--muted);background:var(--honey-soft);border-radius:var(--r-sm);padding:12px 14px;margin-top:16px;border:1px solid #FFE2B0}
+/* modal */
+dialog#detail{width:min(640px,100% - 24px);max-height:min(86vh,900px);padding:0;border:0;border-radius:var(--r-lg);box-shadow:0 30px 80px -20px rgba(58,46,56,.45);overflow:hidden;color:var(--ink)}
+dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
+.modal-head{position:sticky;top:0;display:flex;align-items:flex-start;gap:12px;padding:18px 18px 12px;background:linear-gradient(180deg,var(--surface) 75%,rgba(255,255,255,0))}
+.modal-head h2{margin:0;font-size:1.15rem;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
+.modal-head .close{margin-left:auto;flex:none}
+.modal-body{padding:0 18px 22px;overflow-y:auto;max-height:calc(86vh - 70px)}
+.modal-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.badge{font-size:.72rem;font-weight:900;padding:3px 10px;border-radius:var(--r-pill);background:var(--pink-soft);color:#C2305C}
+.badge.grey{background:var(--surface-2);color:var(--muted)}
+.visual{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,var(--pink-soft),var(--honey-soft) 55%,var(--mint-soft));display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.visual img{width:100%;height:100%;object-fit:cover;display:block}
+.visual .ph{text-align:center;color:#C2305C;font-weight:900}
+.visual .ph .emoji{font-size:2.4rem;display:block}
+.visual .ph .small{font-size:.7rem;color:var(--muted);font-weight:700}
+.sched{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.sched li{display:flex;align-items:center;gap:10px;font-size:.85rem;padding:8px 12px;border-radius:12px;background:var(--surface-2)}
+.sched li .lbl{font-weight:700;color:var(--muted);min-width:92px}
+.sched li .val{font-weight:900;font-variant-numeric:tabular-nums}
+.sched li .val.tbd{color:var(--muted);font-weight:700}
+.modal-note{font-size:.82rem;color:var(--ink);background:var(--surface-2);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.block-title{font-size:.78rem;font-weight:900;color:var(--muted);letter-spacing:.04em;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:.82rem;padding:9px 14px;border-radius:var(--r-pill);text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px;transition:transform .1s,background .15s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--pink);color:#fff;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.03)}
+.btn.gcal{background:var(--mint-soft);color:#177A63;border-color:transparent}
+.src-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.src-list li{display:flex;align-items:center;gap:8px;font-size:.78rem;background:#FBF7FA;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.src-list .media{font-weight:900;font-size:.68rem;background:var(--sky-soft);color:#1C5FA8;padding:1px 8px;border-radius:var(--r-pill);flex:none}
+.src-list a{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-list .checked{margin-left:auto;color:var(--muted);font-size:.68rem;flex:none;font-variant-numeric:tabular-nums}
+.modal-foot{font-size:.72rem;color:var(--muted);margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r-pill);font-weight:700;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* footer */
+.site-footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}
+.site-footer .f-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.site-footer .f-brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--ink)}
+.site-footer p{margin:4px 0;max-width:70ch}
+.site-footer code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.72rem}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-badge" aria-hidden="true">🌸</span>
+      <span class="brand-text">
+        <span class="brand-title">40までにしたい10のこと</span>
+        <span class="brand-sub">release &amp; preorder calendar</span>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+    <nav class="tabs" role="tablist" aria-label="表示の切り替え">
+      <button class="tab" role="tab" id="tab-cal" aria-controls="view-cal" aria-selected="true" data-tab="cal">カレンダー</button>
+      <button class="tab" role="tab" id="tab-list" aria-controls="view-list" aria-selected="false" data-tab="list">タイムライン</button>
+      <button class="tab" role="tab" id="tab-links" aria-controls="view-links" aria-selected="false" data-tab="links">公式リンク</button>
+    </nav>
+    <button class="icon-btn" id="open-schema" aria-label="JSONデータ構造を見る" title="JSONデータ構造">{}&nbsp;</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <span class="hero-kicker">🌸 ファン非公式まとめ・一般公開</span>
+    <h1>「40までにしたい10のこと」の<br /><span class="accent">発売日・予約締切・イベント</span>を一覧で。</h1>
+    <p>関連商品の発売日、予約開始日、予約締切、チケット受付、当落発表、イベントの開催初日と最終日をカレンダーにまとめました。買い逃し防止のハイライトも上部に表示しています。</p>
+    <div class="hero-meta">
+      <span class="chip">🕒 日本時間（JST）基準</span>
+      <span class="chip" id="meta-updated">📅 更新日：--</span>
+      <span class="chip" id="meta-count">📦 登録：--</span>
+      <span class="chip">⚙️ データは JSON で管理（GitHubで更新）</span>
+    </div>
+  </section>
+
+  <div class="wrap" id="view-cal" role="tabpanel" aria-labelledby="tab-cal">
+    <div class="toolbar">
+      <div class="field">
+        <span class="mag" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="商品・イベント名で検索" aria-label="商品・イベント名で検索" />
+      </div>
+      <div class="seg" role="group" aria-label="対象の切り替え" id="type-filter">
+        <button data-type="all" aria-pressed="true">すべて</button>
+        <button data-type="goods" aria-pressed="false">グッズ・円盤・書籍</button>
+        <button data-type="event" aria-pressed="false">イベント・コラボ</button>
+      </div>
+      <span class="grow"></span>
+    </div>
+
+    <div class="legend" id="legend" aria-label="予定の種類で絞り込み"></div>
+
+    <section class="panel" aria-label="注目の予定">
+      <div class="section-head">
+        <h2>⭐ 注目の予定</h2>
+        <span class="sub" id="hl-base"></span>
+      </div>
+      <div class="hl-grid" id="highlights"></div>
+    </section>
+
+    <section class="panel" aria-label="カレンダー">
+      <div class="cal-top">
+        <div class="cal-title"><span id="cal-label"></span><small id="cal-en"></small></div>
+        <div class="cal-nav">
+          <button class="pill" id="cal-prev" aria-label="前の月">← 前月</button>
+          <button class="pill pink" id="cal-today">今月へ</button>
+          <button class="pill" id="cal-next" aria-label="次の月">翌月 →</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-dow" aria-hidden="true"></div>
+      <div class="cal-grid" id="cal-body"></div>
+    </section>
+  </div>
+
+  <div class="wrap" id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="対象の切り替え" id="type-filter-2">
+        <button data-type="all" aria-pressed="true">すべて</button>
+        <button data-type="goods" aria-pressed="false">グッズ・円盤・書籍</button>
+        <button data-type="event" aria-pressed="false">イベント・コラボ</button>
+      </div>
+      <span class="grow"></span>
+      <span class="chip">🕒 時刻はJST</span>
+    </div>
+    <section class="panel">
+      <div class="section-head"><h2>🗓 月別タイムライン</h2><span class="sub" id="list-count"></span></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </div>
+
+  <div class="wrap" id="view-links" role="tabpanel" aria-labelledby="tab-links" hidden>
+    <section class="panel">
+      <div class="section-head"><h2>🔗 公式リンク集</h2><span class="sub" id="links-updated"></span></div>
+      <div class="link-groups" id="link-groups"></div>
+      <div class="disclaimer">当サイトはファンによる非公式のスケジュールまとめサイトです。最新・正確な情報は必ず公式サイトや公式SNSをご確認ください。リンク未登録の項目は確認でき次第更新します。</div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-top">
+      <span class="f-brand"><span aria-hidden="true">🌸</span> 40までにしたい10のこと まとめ</span>
+      <span>ファン非公式・一般公開サイト</span>
+    </div>
+    <p>当サイトはファンが情報をまとめた非公式サイトです。公式画像・本文の転載は行わず、出典へのリンクを中心に構成しています。掲載内容の誤りや更新情報を発見された場合は、GitHub リポジトリの Issue からご連絡ください。</p>
+    <p>データ更新：<code>data/items.json</code> と <code>data/links.json</code> を編集して commit すると GitHub Actions が検証して GitHub Pages に反映します。</p>
+    <p>© 2026 ファンまとめプロジェクト（非公式）</p>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="modal-head">
+    <h2 id="detail-title"></h2>
+    <button class="icon-btn close" id="detail-close" aria-label="閉じる">✕</button>
+  </div>
+  <div class="modal-body" id="detail-body"></div>
+</dialog>
+
+<dialog id="schema" aria-labelledby="schema-title" style="width:min(760px,100% - 24px);max-height:86vh;border:0;border-radius:var(--r-lg);padding:0;box-shadow:0 30px 80px -20px rgba(58,46,56,.45)">
+  <div class="modal-head">
+    <h2 id="schema-title">JSONデータ構造</h2>
+    <button class="icon-btn close" id="schema-close" aria-label="閉じる">✕</button>
+  </div>
+  <div class="modal-body">
+    <p style="font-size:.82rem;color:var(--muted);margin-top:0">商品とイベントを同じスキーマで管理します。<code>schedule</code> の各日付から、カレンダー上の予定を自動生成します。</p>
+    <pre id="schema-pre" style="background:#2B2330;color:#FFE9F0;padding:16px;border-radius:14px;overflow:auto;font-size:.74rem;line-height:1.6"></pre>
+    <p style="font-size:.78rem;color:var(--muted)">日付は <code>null</code>（未定）にするとカレンダーに出さず、「未定リスト」に回ります。時刻は <code>+09:00</code> 付きでJSTを明示します。</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const EMBEDDED = { items: __ITEMS__, links: __LINKS__ };
+const KINDS = {
+  entry_start: { key: "start",  label: "受付開始", icon: "🟢", cls: "k-start" },
+  entry_end:   { key: "end",    label: "締切",     icon: "🔴", cls: "k-end" },
+  lottery_result: { key: "result", label: "当落発表", icon: "🟡", cls: "k-result" },
+  start_date:  { key: "open",   label: "発売・初日", icon: "🔵", cls: "k-open" },
+  end_date:    { key: "close",  label: "最終日",   icon: "🟣", cls: "k-close" }
+};
+const KIND_ORDER = ["entry_start","entry_end","lottery_result","start_date","end_date"];
+const WEEK = ["日","月","火","水","木","金","土"];
+const MONTH_EN = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const JST_MS = 9*60*60*1000;
+const state = {
+  items: EMBEDDED.items.items || [],
+  links: EMBEDDED.links,
+  view: "cal",
+  month: null,
+  type: "all",
+  query: "",
+  kinds: new Set(Object.keys(KINDS)),
+};
+
+function jstParts(iso){
+  const d = new Date(new Date(iso).getTime() + JST_MS);
+  return { y:d.getUTCFullYear(), m:d.getUTCMonth()+1, d:d.getUTCDate(), hh:String(d.getUTCHours()).padStart(2,"0"), mm:String(d.getUTCMinutes()).padStart(2,"0"), dow:d.getUTCDay() };
+}
+function todayJST(){ const p = jstParts(new Date().toISOString()); return p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"); }
+function dayKey(iso){ const p = jstParts(iso); return p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"); }
+function hasTime(iso){ return /T\d{2}:\d{2}/.test(iso); }
+function fmtTime(iso){ if(!hasTime(iso)) return ""; const p = jstParts(iso); return p.hh+":"+p.mm; }
+function fmtDate(iso){ if(!iso) return ""; const p = jstParts(iso); return p.m+"月"+p.d+"日（"+WEEK[p.dow]+"）"; }
+function fmtDateShort(iso){ if(!iso) return ""; const p = jstParts(iso); return p.m+"/"+p.d; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+// 1つのアイテムから予定を展開
+const allEvents = [];
+state.items.forEach(item => {
+  KIND_ORDER.forEach(k => {
+    const iso = item.schedule ? item.schedule[k] : null;
+    if(!iso) return;
+    allEvents.push({ item, kind:k, info:KINDS[k], iso, day: dayKey(iso), time: fmtTime(iso) });
+  });
+});
+allEvents.sort((a,b) => a.iso.localeCompare(b.iso));
+
+function itemMatches(item){
+  if(state.type !== "all" && item.type !== state.type) return false;
+  if(state.query){
+    const q = state.query.toLowerCase();
+    const hay = (item.title+" "+(item.subcategory||"")+" "+(item.note||"")).toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+function visibleEvents(){ return allEvents.filter(e => itemMatches(e.item) && state.kinds.has(e.kind)); }
+
+// ---- calendar ----
+const calBody = document.getElementById("cal-body");
+const calLabel = document.getElementById("cal-label");
+const calEn = document.getElementById("cal-en");
+function ensureMonth(){
+  if(state.month) return;
+  const t = jstParts(new Date().toISOString());
+  state.month = { y:t.y, m:t.m };
+}
+function renderDow(){
+  document.getElementById("cal-dow").innerHTML = WEEK.map((w,i) =>
+    '<div class="cal-dow '+(i===0?"sun":i===6?"sat":"")+'">'+w+'</div>'
+  ).join("");
+}
+function renderCalendar(){
+  ensureMonth();
+  const {y,m} = state.month;
+  calLabel.textContent = y+"年"+m+"月";
+  calEn.textContent = MONTH_EN[m-1]+" "+y;
+  const first = new Date(Date.UTC(y, m-1, 1));
+  const startDow = first.getUTCDay();
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const prevDays = new Date(Date.UTC(y, m-1, 0)).getUTCDate();
+  const today = todayJST();
+  const byDay = {};
+  visibleEvents().forEach(e => { (byDay[e.day] = byDay[e.day] || []).push(e); });
+  const cells = [];
+  const total = startDow + daysInMonth;
+  const rows = Math.ceil(total/7);
+  const n = rows*7;
+  for(let i=0;i<n;i++){
+    let d, mm = m, yy = y, other = false;
+    if(i < startDow){ d = prevDays - startDow + 1 + i; mm = m-1; other = true; if(mm<1){mm=12;yy=y-1;} }
+    else if(i >= startDow + daysInMonth){ d = i - startDow - daysInMonth + 1; mm = m+1; other = true; if(mm>12){mm=1;yy=y+1;} }
+    else { d = i - startDow + 1; }
+    const key = yy+"-"+String(mm).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const evs = byDay[key] || [];
+    const shown = evs.slice(0,3);
+    const more = evs.length - shown.length;
+    cells.push(
+      '<div class="cal-cell'+(other?" other":"")+(key===today?" today":"")+'">'
+      + '<div class="cal-date"><span class="num">'+d+'</span></div>'
+      + shown.map(e => '<button class="ev '+e.info.cls+'" data-ev="'+e.item.id+"|"+e.kind+'" title="'+esc(e.info.label+"："+e.item.title)+'"><span class="t">'+(e.time?esc(e.time):"")+'</span><span class="n">'+esc(e.item.title)+'</span></button>').join("")
+      + (more>0 ? '<button class="ev more" data-day="'+key+'">+'+more+'件</button>' : "")
+      + '</div>'
+    );
+  }
+  calBody.innerHTML = cells.join("");
+}
+
+// ---- highlights ----
+function renderHighlights(){
+  const today = todayJST();
+  document.getElementById("hl-base").textContent = "基準日：" + fmtDate(today+"T00:00:00+09:00") + "（JST）";
+  const in7 = new Date(new Date(today+"T00:00:00+09:00").getTime() + 7*864e5).toISOString().slice(0,10);
+  const events = allEvents.filter(e => itemMatches(e.item));
+  const deadlines = events.filter(e => e.kind==="entry_end" && e.day >= today && e.day <= dayKey(in7+"T00:00:00+09:00"));
+  const ongoing = events.filter(e => e.kind==="open" && e.item.type==="event" && state.items.some(it => it.id===e.item.id && it.schedule.end_date && dayKey(it.schedule.end_date) >= today && e.day <= today));
+  const tbd = state.items.filter(it => itemMatches(it) && !KIND_ORDER.some(k => it.schedule && it.schedule[k]));
+  const card = (title, inner, extra) => '<div class="hl-card"><h3>'+title+'</h3>'+inner+(extra||"")+'</div>';
+  let html = "";
+  html += card("⏰ 7日以内に締切",
+    deadlines.length ? '<ul>'+deadlines.map(e => '<li><span class="dot" style="background:var(--coral)"></span><button class="hl-link" data-ev="'+e.item.id+"|"+e.kind+'">'+esc(e.item.title)+'</button><span class="hl-date">'+fmtDateShort(e.iso)+'</span></li>').join("")+'</ul>'
+                  : '<p class="hl-empty">7日以内の締切はありません。</p>');
+  html += card("🎪 開催中",
+    ongoing.length ? '<ul>'+ongoing.map(e => '<li><span class="dot" style="background:var(--plum)"></span><button class="hl-link" data-ev="'+e.item.id+"|"+e.kind+'">'+esc(e.item.title)+'</button><span class="hl-date">'+fmtDateShort(e.item.schedule.end_date)+'まで</span></li>').join("")+'</ul>'
+                   : '<p class="hl-empty">開催中のイベントはありません。</p>');
+  html += card("🕊 日付未定",
+    tbd.length ? '<ul>'+tbd.map(it => '<li><span class="dot" style="background:var(--muted)"></span><button class="hl-link" data-item="'+esc(it.id)+'">'+esc(it.title)+'</button></li>').join("")+'</ul>'
+                : '<p class="hl-empty">未定のアイテムはありません。</p>');
+  document.getElementById("highlights").innerHTML = html;
+}
+
+// ---- timeline ----
+function renderTimeline(){
+  const events = visibleEvents();
+  const el = document.getElementById("timeline");
+  document.getElementById("list-count").textContent = events.length + "件";
+  if(!events.length){ el.innerHTML = '<div class="empty"><div class="big">🌸</div>条件に合う予定がありません。フィルターや検索語を変えてみてください。</div>'; return; }
+  const groups = new Map();
+  events.forEach(e => {
+    const p = jstParts(e.iso); const key = p.y+"-"+String(p.m).padStart(2,"0");
+    if(!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  });
+  const today = todayJST();
+  let html = "";
+  for(const [key, list] of groups){
+    const [yy,mm] = key.split("-");
+    html += '<div class="month-block"><h3>'+yy+'年'+Number(mm)+'月 <span style="font-family:var(--font-en);font-size:.75rem;color:var(--muted)">'+MONTH_EN[Number(mm)-1]+'</span></h3>';
+    list.forEach(e => {
+      const past = e.day < today;
+      const tags = [];
+      tags.push('<span class="tag">'+esc(e.item.subcategory||"")+'</span>');
+      if(e.item.location && e.item.location.area) tags.push('<span class="tag">📍 '+esc(e.item.location.area)+'</span>');
+      if(e.item.sales_type) tags.push('<span class="tag">'+esc(e.item.sales_type)+'</span>');
+      html += '<div class="t-item"><div class="t-date">'+fmtDateShort(e.iso)+'<span class="d">'+WEEK[jstParts(e.iso).dow]+'</span></div>'
+        + '<button class="t-card '+e.info.cls+(past?" past":"")+'" data-ev="'+e.item.id+"|"+e.kind+'">'
+        + '<div class="t-row"><span class="t-kind">'+e.info.icon+' '+e.info.label+'</span>'+(e.time?'<span class="t-time">'+e.time+'</span>':'')+'</div>'
+        + '<div class="t-title">'+esc(e.item.title)+'</div>'
+        + '<div class="t-meta">'+tags.join("")+'</div>'
+        + '</button></div>';
+    });
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+
+// ---- links ----
+function renderLinks(){
+  const L = state.links;
+  document.getElementById("links-updated").textContent = L.updated_at ? "更新日："+L.updated_at : "";
+  document.getElementById("link-groups").innerHTML = (L.groups||[]).map(g =>
+    '<div class="link-group"><h3><span aria-hidden="true">'+esc(g.icon||"🔗")+'</span>'+esc(g.title)+'</h3>'
+    + (g.description?'<p class="desc">'+esc(g.description)+'</p>':'')
+    + '<ul class="link-list">'+(g.entries||[]).map(en =>
+        en.url
+          ? '<li><a href="'+esc(en.url)+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span>'+esc(en.label)+'<span class="arrow" aria-hidden="true">›</span></a></li>'
+          : '<li><span class="dead"><span aria-hidden="true">•</span>'+esc(en.label)+(en.note?'<span class="note">'+esc(en.note)+'</span>':'<span class="note">未登録</span>')+'</span></li>'
+      ).join("")+'</ul></div>'
+  ).join("");
+}
+
+// ---- legend ----
+function renderLegend(){
+  document.getElementById("legend").innerHTML = KIND_ORDER.map(k => {
+    const info = KINDS[k]; const on = state.kinds.has(k);
+    const color = {start:"var(--mint)",end:"var(--coral)",result:"var(--honey)",open:"var(--sky)",close:"var(--plum)"}[info.key];
+    return '<button data-kind="'+k+'" aria-pressed="'+on+'"><span class="dot" style="background:'+color+'"></span>'+info.icon+' '+info.label+'</button>';
+  }).join("");
+}
+
+// ---- detail modal ----
+const detail = document.getElementById("detail");
+function gcalLink(item, e){
+  const startISO = e.iso.length === 10 ? e.iso.replace(/-/g,"") : e.iso.replace(/[-:]/g,"").replace("+0900","").slice(0,15);
+  let dates = startISO;
+  if(e.iso.length === 10){
+    const d = new Date(e.iso+"T00:00:00+09:00"); const next = new Date(d.getTime()+864e5);
+    dates = e.iso.replace(/-/g,"")+"/"+next.toISOString().slice(0,10).replace(/-/g,"");
+  } else {
+    const d = new Date(e.iso); const end = new Date(d.getTime()+3600e3);
+    const p2 = jstParts(end.toISOString());
+    dates = startISO+"/"+p2.y+String(p2.m).padStart(2,"0")+String(p2.d).padStart(2,"0")+"T"+p2.hh+p2.mm+"00";
+  }
+  const text = item.title + "（" + e.info.label + "）";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(text)+"&dates="+dates+"&details="+encodeURIComponent((item.note||"")+"\n\n出典: "+(location.href||""))+"&ctz=Asia/Tokyo";
+}
+function openDetail(item, focusKind){
+  const body = document.getElementById("detail-body");
+  document.getElementById("detail-title").textContent = item.title;
+  const badges = ['<span class="badge">'+esc(item.type==="event"?"イベント":"商品")+'</span>', '<span class="badge grey">'+esc(item.subcategory||"")+'</span>'];
+  if(item.sales_type) badges.push('<span class="badge grey">'+esc(item.sales_type)+'</span>');
+  if(item.location && item.location.area) badges.push('<span class="badge grey">📍 '+esc(item.location.area)+'</span>');
+  let html = '<div class="modal-badges">'+badges.join("")+'</div>';
+  // visual
+  if(item.image_url){
+    html += '<div class="visual"><img src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'のサムネイル" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;ph&quot;><span class=&quot;emoji&quot;>🌸</span>画像を読み込めません<span class=&quot;small&quot;>公式画像は登録後に表示</span></div>\'" /></div>';
+  } else {
+    html += '<div class="visual"><div class="ph"><span class="emoji">🌸</span>サムネイル未登録<span class="small">image_url に公式画像URLを設定すると表示されます</span></div></div>';
+  }
+  // schedule
+  const rows = KIND_ORDER.map(k => {
+    const iso = item.schedule ? item.schedule[k] : null;
+    const info = KINDS[k];
+    const val = iso ? (fmtDate(iso)+(fmtTime(iso)?" "+fmtTime(iso):"")) : null;
+    return '<li><span class="lbl">'+info.icon+' '+info.label+'</span>'+(val?'<span class="val">'+esc(val)+'</span>':'<span class="val tbd">未定</span>')+'</li>';
+  }).join("");
+  html += '<ul class="sched">'+rows+'</ul>';
+  if(item.location && (item.location.venue || item.location.area)){
+    html += '<div class="modal-note">📍 会場：'+esc([item.location.area, item.location.venue].filter(Boolean).join(" / "))+'</div>';
+  }
+  if(item.note) html += '<div class="modal-note">📝 '+esc(item.note)+'</div>';
+  // urls
+  const u = item.urls || {};
+  const btn = (label, icon, url, cls) => url ? '<a class="btn '+(cls||"")+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">'+icon+'</span>'+label+'</a>' : "";
+  const urlBtns = [
+    btn("公式ページ","🏠",u.official,"primary"),
+    btn("通販・購入","🛒",u.store),
+    btn("チケット申込","🎟️",u.ticket),
+    btn("公式X","𝕏",u.x)
+  ].filter(Boolean).join("");
+  html += '<div class="block-title">🔗 購入・申込・公式ページ</div>'+(urlBtns ? '<div class="btn-row">'+urlBtns+'</div>' : '<div class="modal-note" style="margin-bottom:0">リンク未登録（data/items.json の urls に追加できます）</div>');
+  // sources
+  const srcs = item.sources || [];
+  html += '<div class="block-title">📌 情報の根拠・一次ソース</div>';
+  if(srcs.length){
+    html += '<ul class="src-list">'+srcs.map(s =>
+      '<li><span class="media">'+esc(s.media)+'</span>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>':'<span>'+esc(s.label)+'</span>')+(s.checked_at?'<span class="checked">確認 '+esc(s.checked_at)+'</span>':'')+'</li>'
+    ).join("")+'</ul>';
+  } else {
+    html += '<div class="modal-note" style="margin-bottom:0">一次ソース未登録。公式発表を確認して sources に追記してください。</div>';
+  }
+  // gcal
+  if(focusKind && item.schedule && item.schedule[focusKind]){
+    const e = { iso: item.schedule[focusKind], info: KINDS[focusKind] };
+    html += '<div class="block-title">📅 自分のカレンダーに追加</div><div class="btn-row"><a class="btn gcal" href="'+esc(gcalLink(item,e))+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">➕</span>Googleカレンダーに追加（'+e.info.label+'）</a></div>';
+  }
+  html += '<div class="modal-foot"><span>最終確認：'+esc(item.updated_at||"未設定")+'</span><span>ID：'+esc(item.id)+'</span></div>';
+  body.innerHTML = html;
+  if(!detail.open) detail.showModal();
+}
+
+// ---- toast ----
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// ---- tabs ----
+function setView(v){
+  state.view = v;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === v)));
+  ["cal","list","links"].forEach(k => { document.getElementById("view-"+k).hidden = k !== v; });
+  if(v === "list") renderTimeline();
+  if(v === "links") renderLinks();
+  if(v === "cal") renderCalendar();
+}
+
+// ---- events ----
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setView(t.dataset.tab)));
+document.querySelectorAll("#type-filter button, #type-filter-2 button").forEach(b => {
+  b.addEventListener("click", () => {
+    state.type = b.dataset.type;
+    document.querySelectorAll("#type-filter button, #type-filter-2 button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.type === state.type)));
+    refresh();
+  });
+});
+document.getElementById("search").addEventListener("input", ev => { state.query = ev.target.value.trim(); refresh(); });
+document.getElementById("legend").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-kind]"); if(!b) return;
+  const k = b.dataset.kind;
+  if(state.kinds.has(k)) state.kinds.delete(k); else state.kinds.add(k);
+  renderLegend(); refresh();
+});
+document.getElementById("cal-prev").addEventListener("click", () => { shiftMonth(-1); });
+document.getElementById("cal-next").addEventListener("click", () => { shiftMonth(1); });
+document.getElementById("cal-today").addEventListener("click", () => { state.month = null; ensureMonth(); renderCalendar(); });
+function shiftMonth(delta){
+  ensureMonth();
+  let {y,m} = state.month; m += delta;
+  if(m < 1){ m = 12; y--; } if(m > 12){ m = 1; y++; }
+  state.month = { y, m }; renderCalendar();
+}
+function refresh(){ renderCalendar(); renderHighlights(); if(state.view === "list") renderTimeline(); }
+
+// delegate clicks from calendar / timeline / highlights
+document.getElementById("main").addEventListener("click", ev => {
+  const evBtn = ev.target.closest("[data-ev]");
+  const itemBtn = ev.target.closest("[data-item]");
+  const dayBtn = ev.target.closest("[data-day]");
+  if(evBtn){
+    const [id, kind] = evBtn.dataset.ev.split("|");
+    const item = state.items.find(i => i.id === id);
+    if(item) openDetail(item, kind);
+  } else if(itemBtn){
+    const item = state.items.find(i => i.id === itemBtn.dataset.item);
+    if(item) openDetail(item, null);
+  } else if(dayBtn){
+    const d = dayBtn.dataset.day;
+    const [y,m] = d.split("-").map(Number);
+    state.month = { y, m }; renderCalendar();
+    toast(d.slice(5).replace("-","/")+" の予定を表示");
+  }
+});
+
+document.getElementById("detail-close").addEventListener("click", () => detail.close());
+detail.addEventListener("click", ev => { if(ev.target === detail) detail.close(); });
+const schema = document.getElementById("schema");
+document.getElementById("open-schema").addEventListener("click", () => schema.showModal());
+document.getElementById("schema-close").addEventListener("click", () => schema.close());
+schema.addEventListener("click", ev => { if(ev.target === schema) schema.close(); });
+document.getElementById("schema-pre").textContent = JSON.stringify({
+  id: "bluray-box-2027", type: "goods | event", category: "disc | book | goods | event",
+  subcategory: "Blu-ray", title: "アイテム名", image_url: "https://…", image_credit: "©…",
+  sales_type: "受注生産 など", location: { area: "東京", venue: "会場名（イベント）" },
+  schedule: { entry_start: "2026-11-20T10:00:00+09:00", entry_end: "2026-12-20T23:59:00+09:00",
+               lottery_result: null, start_date: "2027-01-21", end_date: null },
+  urls: { official: "https://…", store: "https://…", ticket: "https://…", x: "https://…" },
+  sources: [{ media: "公式X", label: "告知内容", url: "https://…", checked_at: "2026-12-10" }],
+  note: "備考", updated_at: "2026-12-10"
+}, null, 2);
+
+// ---- boot ----
+document.getElementById("meta-updated").textContent = "📅 更新日：" + (EMBEDDED.items.updated_at || "--");
+document.getElementById("meta-count").textContent = "📦 登録：" + state.items.length + "件";
+renderDow(); renderLegend(); ensureMonth(); renderCalendar(); renderHighlights();
+</script>
+</body>
+</html>

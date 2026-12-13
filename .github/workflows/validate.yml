@@ -1,0 +1,20 @@
+name: validate-and-build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JSON and build
+        run: node build.mjs
+      - name: Fail if build changed committed output
+        run: git diff --exit-code -- dist docs || (echo "dist/ と docs/ が古いです。node build.mjs を実行して commit してください。" && exit 1)
