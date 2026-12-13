@@ -518,7 +518,7 @@ function renderHighlights(){
   const in7 = new Date(new Date(today+"T00:00:00+09:00").getTime() + 7*864e5).toISOString().slice(0,10);
   const events = allEvents.filter(e => itemMatches(e.item));
   const deadlines = events.filter(e => e.kind==="entry_end" && e.day >= today && e.day <= dayKey(in7+"T00:00:00+09:00"));
-  const ongoing = events.filter(e => e.kind==="open" && e.item.type==="event" && state.items.some(it => it.id===e.item.id && it.schedule.end_date && dayKey(it.schedule.end_date) >= today && e.day <= today));
+  const ongoing = events.filter(e => e.kind==="start_date" && e.item.type==="event" && state.items.some(it => it.id===e.item.id && it.schedule.end_date && dayKey(it.schedule.end_date) >= today && e.day <= today));
   const tbd = state.items.filter(it => itemMatches(it) && !KIND_ORDER.some(k => it.schedule && it.schedule[k]));
   const card = (title, inner, extra) => '<div class="hl-card"><h3>'+title+'</h3>'+inner+(extra||"")+'</div>';
   let html = "";
@@ -526,7 +526,7 @@ function renderHighlights(){
     deadlines.length ? '<ul>'+deadlines.map(e => '<li><span class="dot" style="background:var(--k-end)"></span><button class="hl-link" data-ev="'+e.item.id+"|"+e.kind+'">'+esc(e.item.title)+'</button><span class="hl-date">'+fmtDateShort(e.iso)+'</span></li>').join("")+'</ul>'
                   : '<p class="hl-empty">7日以内の締切はありません。</p>');
   html += card(ic("calendar-check") + " 開催中",
-    ongoing.length ? '<ul>'+ongoing.map(e => '<li><span class="dot" style="background:var(--k-close)"></span><button class="hl-link" data-ev="'+e.item.id+"|"+e.kind+'">'+esc(e.item.title)+'</button><span class="hl-date">'+fmtDateShort(e.item.schedule.end_date)+'まで</span></li>').join("")+'</ul>'
+    ongoing.length ? '<ul>'+ongoing.map(e => '<li><span class="dot" style="background:var(--k-ongoing)"></span><button class="hl-link" data-ev="'+e.item.id+"|"+e.kind+'">'+esc(e.item.title)+'</button><span class="hl-date">'+fmtDateShort(e.item.schedule.end_date)+'まで</span></li>').join("")+'</ul>'
                    : '<p class="hl-empty">開催中のイベントはありません。</p>');
   html += card(ic("help") + " 日付未定",
     tbd.length ? '<ul>'+tbd.map(it => '<li><span class="dot" style="background:var(--muted)"></span><button class="hl-link" data-item="'+esc(it.id)+'">'+esc(it.title)+'</button></li>').join("")+'</ul>'
