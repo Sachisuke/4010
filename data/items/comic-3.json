@@ -1,0 +1,27 @@
+{
+  "id": "comic-3",
+  "type": "goods",
+  "category": "book",
+  "subcategory": "コミックス",
+  "title": "【コミック】40までにしたい10のこと(3)",
+  "image_url": "https://www.animate-onlineshop.jp/sphone/products/disp_image.php?id=3445704",
+  "image_credit": null,
+  "sales_type": "",
+  "location": null,
+  "schedule": {
+    "entry_start": null,
+    "entry_end": null,
+    "lottery_result": null,
+    "start_date": "2027-06-10",
+    "end_date": null
+  },
+  "urls": {
+    "official": null,
+    "store": "https://www.animate-onlineshop.jp/sphone/products/detail.php?product_id=3445704",
+    "ticket": null,
+    "x": null
+  },
+  "sources": [],
+  "note": "アニメイトセット【描き下ろしマンガ入り12P小冊子付き】の販売もあり",
+  "updated_at": "2026-12-14"
+}
