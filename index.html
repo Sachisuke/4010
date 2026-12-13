@@ -225,7 +225,7 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 .visual{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,var(--accent-soft),var(--k-result-soft) 55%,var(--k-start-soft));display:grid;place-items:center;position:relative;border:1px solid var(--line)}
 .visual img{width:100%;height:100%;object-fit:cover;display:block}
 .visual .ph{text-align:center;color:#A34A63;font-weight:900}
-.visual .ph .emoji{font-size:2.4rem;display:block}
+.visual .ph .emoji{font-size:2rem;display:block}
 .visual .ph .small{font-size:.7rem;color:var(--muted);font-weight:700}
 .sched{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
 .sched li{display:flex;align-items:center;gap:10px;font-size:.85rem;padding:8px 12px;border-radius:12px;background:var(--surface-2)}
@@ -285,7 +285,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6M19 3l3 3"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7v.5"/><path d="M12 17h.01"/></symbol>
-<symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 0 8 4 4 0 0 1 0-8Z"/><path d="M12 22a4 4 0 0 0 0-8 4 4 0 0 0 0 8Z"/><path d="M2 12a4 4 0 0 1 8 0 4 4 0 0 1-8 0Z"/><path d="M22 12a4 4 0 0 0-8 0 4 4 0 0 0 8 0Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
 </svg>
 <a class="skip" href="#main">コンテンツへスキップ</a>
 <header class="site-header">
@@ -698,7 +697,7 @@ function openDetail(item, focusKind){
   if(imgUrl){
     html += '<div class="visual"><img src="'+esc(imgUrl)+'" alt="'+esc(item.title)+'のサムネイル" loading="lazy" onerror="this.parentNode.innerHTML=\'<div class=&quot;ph&quot;><span class=&quot;emoji&quot;></span>画像を読み込めません<span class=&quot;small&quot;>公式画像は登録後に表示</span></div>\'" /></div>';
   } else {
-    html += '<div class="visual"><div class="ph"><span class="emoji"><svg class="ic" aria-hidden="true"><use href="#i-flower"/></svg></span>サムネイル未登録<span class="small">image_url または一次ソースの image_url を設定すると表示されます</span></div></div>';
+    html += '<div class="visual"><div class="ph"><span class="emoji"><img class="ic-img" src="assets/brand.png" alt="" aria-hidden="true" /></span>サムネイル未登録<span class="small">image_url または一次ソースの image_url を設定すると表示されます</span></div></div>';
   }
   // schedule
   const rows = KIND_ORDER.map(k => {
