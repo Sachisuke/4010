@@ -308,7 +308,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     <h1>「40までにしたい10のこと」の<br /><span class="accent">発売日・予約締切・イベント</span>を一覧で。</h1>
     <p>関連商品の発売日、予約開始、締切、当落発表、イベントの開催などをカレンダーにまとめました。<br />買い逃し防止のハイライトも上部に表示しています。</p>
     <div class="hero-meta">
-      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> 日本時間（JST）基準</span>
       <span class="chip" id="meta-updated"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 更新日：--</span>
       <span class="chip" id="meta-count"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> 登録：--</span>
     </div>
@@ -360,7 +359,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
         <button data-type="event" aria-pressed="false">イベント・コラボ</button>
       </div>
       <span class="grow"></span>
-      <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> 時刻はJST</span>
     </div>
     <section class="panel">
       <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 月別タイムライン</h2><span class="sub" id="list-count"></span></div>
@@ -569,7 +567,7 @@ function renderCalendar(){
 // ---- highlights ----
 function renderHighlights(){
   const today = todayJST();
-  document.getElementById("hl-base").textContent = "基準日：" + fmtDate(today+"T00:00:00+09:00") + "（JST）";
+  document.getElementById("hl-base").textContent = "基準日：" + fmtDate(today+"T00:00:00+09:00");
   const in7 = new Date(new Date(today+"T00:00:00+09:00").getTime() + 7*864e5).toISOString().slice(0,10);
   const events = allEvents.filter(e => itemMatches(e.item));
   const deadlines = events.filter(e => e.kind==="entry_end" && e.day >= today && e.day <= dayKey(in7+"T00:00:00+09:00"));
