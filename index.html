@@ -114,6 +114,8 @@ a{color:inherit}
 .pill:active{transform:scale(.97)}
 .pill.accent{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-weeks{display:flex;flex-direction:column;gap:6px}
+.cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-dow{text-align:center;font-weight:900;font-size:.78rem;padding:6px 0;color:var(--muted)}
 .cal-dow.sun{color:var(--k-end)} .cal-dow.sat{color:var(--k-open)}
 .cal-cell{min-height:104px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0;transition:background .15s}
@@ -134,6 +136,14 @@ a{color:inherit}
 .ev.k-close{background:var(--k-close-soft);color:#6B3F8F}
 .ev.k-ongoing{background:var(--k-ongoing-soft);color:#8E3B5E}
 .ev.more{background:transparent;color:var(--muted);justify-content:center;font-size:.68rem}
+.span{display:flex;align-items:center;height:18px;min-width:0;border:0;padding:0 4px;margin:0 -7px;background:var(--k-ongoing-soft);color:#8E3B5E;font:inherit;font-size:.68rem;font-weight:700;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left}
+.span:hover{filter:brightness(.97)}
+.span.s{border-radius:8px 0 0 8px;margin-left:0;padding-left:7px}
+.span.e{border-radius:0 8px 8px 0;margin-right:0}
+.span.se{border-radius:8px;margin:0}
+.span.m{border-radius:0}
+.span-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.span-lane{height:18px}
 @media (max-width:720px){
   .cal-cell{min-height:66px;padding:4px;border-radius:10px;gap:3px}
   .cal-dow{font-size:.68rem}
@@ -142,6 +152,11 @@ a{color:inherit}
   .ev{padding:3px;border-radius:6px;gap:0}
   .ev .n,.ev .t{display:none}
   .ev .ic{width:13px;height:13px}
+  .span{height:13px;font-size:0;padding:0;margin:0 -5px}
+  .span.s{margin-left:0}
+  .span.e{margin-right:0}
+  .span.se{margin:0}
+  .span-lane{height:13px}
   .ev.k-start{background:var(--k-start-soft)} .ev.k-end{background:var(--k-end-soft)} .ev.k-result{background:var(--k-result-soft)} .ev.k-open{background:var(--k-open-soft)} .ev.k-close{background:var(--k-close-soft)} .ev.k-ongoing{background:var(--k-ongoing-soft)}
   .ev.more{display:none}
   .panel{padding:12px;border-radius:var(--r-md)}
@@ -333,7 +348,7 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
         </div>
       </div>
       <div class="cal-grid" id="cal-dow" aria-hidden="true"></div>
-      <div class="cal-grid" id="cal-body"></div>
+      <div class="cal-weeks" id="cal-body"></div>
     </section>
   </div>
 
@@ -433,21 +448,6 @@ state.items.forEach(item => {
     allEvents.push({ item, kind:k, info:KINDS[k], iso, day: dayKey(iso), time: fmtTime(iso) });
   });
 });
-// 複数日開催のイベントは、初日と最終日の間の毎日を「開催中」として追加
-state.items.forEach(item => {
-  const sc = item.schedule || {};
-  if(item.type !== "event" || !sc.start_date || !sc.end_date) return;
-  const startDay = dayKey(sc.start_date);
-  const endDay = dayKey(sc.end_date);
-  const startD = new Date(startDay + "T00:00:00Z");
-  const endD = new Date(endDay + "T00:00:00Z");
-  if(endD <= startD) return;
-  if((endD - startD) / 864e5 > 366) return; // 異常な期間は無視
-  for(let cur = new Date(startD.getTime() + 864e5); cur < endD; cur = new Date(cur.getTime() + 864e5)){
-    const day = cur.toISOString().slice(0,10);
-    allEvents.push({ item, kind:"ongoing", info:KINDS.ongoing, iso: day + "T00:00:00+09:00", day, time: "" });
-  }
-});
 allEvents.sort((a,b) => a.iso.localeCompare(b.iso));
 
 function itemMatches(item){
@@ -475,6 +475,21 @@ function renderDow(){
     '<div class="cal-dow '+(i===0?"sun":i===6?"sat":"")+'">'+w+'</div>'
   ).join("");
 }
+// 複数日イベント（開始日と最終日の両方があるもの）の一覧
+function itemSpans(){
+  const out = [];
+  state.items.forEach(item => {
+    const sc = item.schedule || {};
+    if(item.type !== "event" || !sc.start_date || !sc.end_date) return;
+    const start = dayKey(sc.start_date);
+    const end = dayKey(sc.end_date);
+    if(end <= start) return;
+    if((new Date(end + "T00:00:00Z") - new Date(start + "T00:00:00Z")) / 864e5 > 366) return; // 異常な期間は無視
+    out.push({ item, start, end });
+  });
+  return out;
+}
+
 function renderCalendar(){
   ensureMonth();
   const {y,m} = state.month;
@@ -485,30 +500,70 @@ function renderCalendar(){
   const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const prevDays = new Date(Date.UTC(y, m-1, 0)).getUTCDate();
   const today = todayJST();
+  const allSpans = itemSpans();
+  const spannedIds = new Set(allSpans.map(s => s.item.id));
   const byDay = {};
-  visibleEvents().forEach(e => { (byDay[e.day] = byDay[e.day] || []).push(e); });
-  const cells = [];
+  visibleEvents().forEach(e => {
+    // 複数日イベントの初日・最終日は帯で表示するのでバッジからは除外
+    if(spannedIds.has(e.item.id) && (e.kind === "start_date" || e.kind === "end_date")) return;
+    (byDay[e.day] = byDay[e.day] || []).push(e);
+  });
   const total = startDow + daysInMonth;
   const rows = Math.ceil(total/7);
-  const n = rows*7;
-  for(let i=0;i<n;i++){
-    let d, mm = m, yy = y, other = false;
-    if(i < startDow){ d = prevDays - startDow + 1 + i; mm = m-1; other = true; if(mm<1){mm=12;yy=y-1;} }
-    else if(i >= startDow + daysInMonth){ d = i - startDow - daysInMonth + 1; mm = m+1; other = true; if(mm>12){mm=1;yy=y+1;} }
-    else { d = i - startDow + 1; }
-    const key = yy+"-"+String(mm).padStart(2,"0")+"-"+String(d).padStart(2,"0");
-    const evs = byDay[key] || [];
-    const shown = evs.slice(0,3);
-    const more = evs.length - shown.length;
-    cells.push(
-      '<div class="cal-cell'+(other?" other":"")+(key===today?" today":"")+'">'
-      + '<div class="cal-date"><span class="num">'+d+'</span></div>'
-      + shown.map(e => '<button class="ev '+e.info.cls+'" data-ev="'+e.item.id+"|"+e.kind+'" title="'+esc(e.info.label+"："+e.item.title)+'"><span class="t">'+(e.time?esc(e.time):"")+'</span><span class="n">'+esc(e.item.title)+'</span></button>').join("")
-      + (more>0 ? '<button class="ev more" data-day="'+key+'">+'+more+'件</button>' : "")
-      + '</div>'
-    );
+  let html = "";
+  for(let r=0; r<rows; r++){
+    const week = [];
+    for(let c=0; c<7; c++){
+      const i = r*7 + c;
+      let d, mm = m, yy = y, other = false;
+      if(i < startDow){ d = prevDays - startDow + 1 + i; mm = m-1; other = true; if(mm<1){mm=12;yy=y-1;} }
+      else if(i >= startDow + daysInMonth){ d = i - startDow - daysInMonth + 1; mm = m+1; other = true; if(mm>12){mm=1;yy=y+1;} }
+      else { d = i - startDow + 1; }
+      week.push({ key: yy+"-"+String(mm).padStart(2,"0")+"-"+String(d).padStart(2,"0"), d, other });
+    }
+    const firstDay = week[0].key, lastDay = week[6].key;
+    const segs = allSpans
+      .filter(s => s.end >= firstDay && s.start <= lastDay && itemMatches(s.item))
+      .map(s => {
+        const from = s.start < firstDay ? firstDay : s.start;
+        const to = s.end > lastDay ? lastDay : s.end;
+        return { item: s.item, start: s.start, end: s.end, colStart: week.findIndex(w => w.key === from), colEnd: week.findIndex(w => w.key === to) };
+      })
+      .sort((a, b) => a.colStart - b.colStart || b.colEnd - a.colEnd);
+    const lanes = [];
+    segs.forEach(s => {
+      let lane = lanes.findIndex(range => !range.some(rg => !(s.colEnd < rg[0] || s.colStart > rg[1])));
+      if(lane === -1){ lane = lanes.length; lanes.push([]); }
+      lanes[lane].push([s.colStart, s.colEnd]);
+      s.lane = lane;
+    });
+    const maxLanes = Math.min(lanes.length, 3);
+    html += '<div class="cal-week">';
+    week.forEach((cell, ci) => {
+      const evs = byDay[cell.key] || [];
+      const shown = evs.slice(0,3);
+      const more = evs.length - shown.length;
+      let laneHtml = "";
+      for(let l=0; l<maxLanes; l++){
+        const seg = segs.find(s => s.lane === l && s.colStart <= ci && ci <= s.colEnd);
+        if(!seg){ laneHtml += '<div class="span-lane"></div>'; continue; }
+        const isStart = ci === seg.colStart;
+        const isEnd = ci === seg.colEnd;
+        const role = isStart && isEnd ? "se" : isStart ? "s" : isEnd ? "e" : "m";
+        const title = isStart ? '<span class="span-label">'+esc(seg.item.title)+'</span>' : "";
+        const tip = seg.item.title+"（"+fmtDateShort(seg.start+"T00:00:00+09:00")+"〜"+fmtDateShort(seg.end+"T00:00:00+09:00")+"）";
+        laneHtml += '<button class="span '+role+'" data-ev="'+seg.item.id+'|start_date" title="'+esc(tip)+'">'+title+'</button>';
+      }
+      html += '<div class="cal-cell'+(cell.other?" other":"")+(cell.key===today?" today":"")+'">'
+        + '<div class="cal-date"><span class="num">'+cell.d+'</span></div>'
+        + laneHtml
+        + shown.map(e => '<button class="ev '+e.info.cls+'" data-ev="'+e.item.id+"|"+e.kind+'" title="'+esc(e.info.label+"："+e.item.title)+'"><span class="t">'+(e.time?esc(e.time):"")+'</span><span class="n">'+esc(e.item.title)+'</span></button>').join("")
+        + (more>0 ? '<button class="ev more" data-day="'+cell.key+'">+'+more+'件</button>' : "")
+        + '</div>';
+    });
+    html += '</div>';
   }
-  calBody.innerHTML = cells.join("");
+  calBody.innerHTML = html;
 }
 
 // ---- highlights ----
@@ -585,9 +640,8 @@ function renderLinks(){
 }
 
 // ---- legend ----
-const LEGEND_KINDS = [...KIND_ORDER, "ongoing"];
 function renderLegend(){
-  document.getElementById("legend").innerHTML = LEGEND_KINDS.map(k => {
+  document.getElementById("legend").innerHTML = KIND_ORDER.map(k => {
     const info = KINDS[k]; const on = state.kinds.has(k);
     const color = {start:"var(--k-start)",end:"var(--k-end)",result:"var(--k-result)",open:"var(--k-open)",close:"var(--k-close)",ongoing:"var(--k-ongoing)"}[info.key];
     return '<button data-kind="'+k+'" aria-pressed="'+on+'"><span class="dot" style="background:'+color+'"></span>'+info.icon+' '+info.label+'</button>';
