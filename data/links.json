@@ -3,7 +3,7 @@
   "groups": [
     {
       "id": "official",
-      "icon": "🏠",
+      "icon": "home",
       "title": "公式",
       "description": "作品の公式発信源。新しい告知が出たらここに追加します。",
       "entries": [
@@ -14,7 +14,7 @@
     },
     {
       "id": "sns",
-      "icon": "🔎",
+      "icon": "search",
       "title": "SNSで探す",
       "description": "公式アカウントがわからないときは検索から。",
       "entries": [
@@ -23,7 +23,7 @@
     },
     {
       "id": "shop",
-      "icon": "🛒",
+      "icon": "cart",
       "title": "通販",
       "description": "予約・購入は各ストアの商品ページから。",
       "entries": [
@@ -34,7 +34,7 @@
     },
     {
       "id": "ticket",
-      "icon": "🎟️",
+      "icon": "ticket",
       "title": "チケット",
       "description": "イベント申込はプレイガイドから。",
       "entries": [
