@@ -62,7 +62,8 @@ a{color:inherit}
 .wrap{width:min(1200px,calc(100% - 160px));margin-inline:auto}
 @media (max-width:720px){.wrap{width:calc(100% - 32px)}}
 /* header */
-.site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(255,249,251,.86);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(255,249,251,.92);border-bottom:1px solid var(--line);transition:background-color .55s ease,border-color .55s ease,backdrop-filter .55s ease}
+body.over-bg .site-header{background:rgba(240,250,242,.45);border-bottom-color:rgba(46,125,70,.35);backdrop-filter:blur(10px) saturate(1.25)}
 .header-inner{display:flex;align-items:center;gap:16px;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .brand-badge{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(140deg,var(--accent),var(--k-result));box-shadow:var(--shadow-sm)}
@@ -87,6 +88,12 @@ a{color:inherit}
 }
 /* hero */
 .hero{padding:28px 0 18px}
+.page-bg{position:fixed;inset:0;z-index:-1;background-image:url("assets/back.jpg");background-size:cover;background-position:center 32%;background-repeat:no-repeat;opacity:0;transition:opacity .6s ease;pointer-events:none}
+body.has-page-bg .page-bg{opacity:1}
+body.over-bg .hero-copy{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:var(--r-lg);padding:20px 22px;transition:background-color .55s ease}
+body.over-bg .hero p{color:var(--ink)}
+body.over-bg .hero h1{background-image:linear-gradient(100deg,#3E9B4F 0%,#1E6B34 55%,#4CAF62 100%)}
+body.over-bg .search-label{background:rgba(255,255,255,.88);border-radius:var(--r-pill);padding:2px 12px;width:fit-content}
 .hero-split{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:center}
 .hero-copy{min-width:0}
 .hero-visual{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line);min-height:340px;display:grid;place-items:center;background:var(--surface-2)}
@@ -298,7 +305,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
 .site-footer .f-brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--ink)}
 .site-footer p{margin:4px 0;max-width:70ch}
 .site-footer code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.72rem}
-@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 @media (max-width:900px){
   .header-inner{flex-wrap:wrap}
   .tabs{width:100%}
@@ -355,11 +361,11 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     <nav class="tabs" role="tablist" aria-label="表示の切り替え">
       <button class="tab" role="tab" id="tab-cal" aria-controls="view-cal" aria-selected="true" data-tab="cal">カレンダー</button>
       <button class="tab" role="tab" id="tab-list" aria-controls="view-list" aria-selected="false" data-tab="list">タイムライン</button>
-      <button class="tab" role="tab" id="tab-links" aria-controls="view-links" aria-selected="false" data-tab="links">公式リンク</button>
     </nav>
   </div>
 </header>
 
+<div class="page-bg" aria-hidden="true"></div>
 <main id="main">
   <section class="hero wrap" id="top" data-enter>
     <div class="hero-split">
@@ -424,6 +430,12 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
       <p class="mo-la__sub">予約締切と当落発表を、見落とす前にここで確認できます。</p>
       <p><a class="pill accent" href="#cal-panel" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">カレンダーで締切を確認する</a></p>
     </section>
+
+    <section class="panel" aria-label="公式リンク集">
+      <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 公式リンク集</h2></div>
+      <div class="link-groups" id="link-groups"></div>
+      <div class="disclaimer">当サイトはファンによる非公式のスケジュールまとめサイトです。最新・正確な情報は必ず公式サイトや公式SNSをご確認ください。</div>
+    </section>
   </div>
 
   <div class="wrap" id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
@@ -449,13 +461,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     </section>
   </div>
 
-  <div class="wrap" id="view-links" role="tabpanel" aria-labelledby="tab-links" hidden>
-    <section class="panel">
-      <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 公式リンク集</h2></div>
-      <div class="link-groups" id="link-groups"></div>
-      <div class="disclaimer">当サイトはファンによる非公式のスケジュールまとめサイトです。最新・正確な情報は必ず公式サイトや公式SNSをご確認ください。</div>
-    </section>
-  </div>
 </main>
 
 <footer class="site-footer">
@@ -828,10 +833,11 @@ function toast(msg){
 function setView(v){
   state.view = v;
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === v)));
-  ["cal","list","links"].forEach(k => { document.getElementById("view-"+k).hidden = k !== v; });
+  ["cal","list"].forEach(k => { document.getElementById("view-"+k).hidden = k !== v; });
   if(v === "list") renderTimeline();
-  if(v === "links") renderLinks();
   if(v === "cal") renderCalendar();
+  document.body.classList.toggle("has-page-bg", v === "cal");
+  updateOverBg();
 }
 
 // ---- events ----
@@ -889,7 +895,16 @@ detail.addEventListener("click", ev => { if(ev.target === detail) detail.close()
 // ---- boot ----
 document.getElementById("meta-updated").innerHTML = ic("calendar") + " 更新日：" + (EMBEDDED.items.updated_at || "--");
 document.getElementById("meta-count").innerHTML = ic("box") + " 登録：" + state.items.length + "件";
-renderDow(); renderLegend(); ensureMonth(); renderCalendar(); renderHighlights();
+renderDow(); renderLegend(); ensureMonth(); renderCalendar(); renderHighlights(); renderLinks();
+document.body.classList.add("has-page-bg");
+function updateOverBg(){
+  const hero = document.getElementById("top");
+  const on = state.view === "cal" && hero && hero.getBoundingClientRect().bottom > 90;
+  document.body.classList.toggle("over-bg", !!on);
+}
+addEventListener("scroll", updateOverBg, { passive:true });
+addEventListener("resize", updateOverBg);
+updateOverBg();
 (function(){
   const t = todayJST();
   const next = allEvents.filter(e => e.kind === "entry_end" && e.day >= t).sort((a,b) => a.iso.localeCompare(b.iso))[0];

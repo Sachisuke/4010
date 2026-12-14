@@ -13,4 +13,3 @@
 .mo-lc--surface { --mo-from: var(--p-surface, var(--surface)); }
 .mo-lc--inverse { --mo-from: var(--p-inv-bg, var(--bg)); }
 .mo-lc.is-open > .mo-lc__stage { display: none; }
-@media (prefers-reduced-motion: reduce) { .mo-lc > .mo-lc__stage { display: none; } }
