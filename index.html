@@ -88,8 +88,8 @@ body.over-bg .site-header{background:rgba(240,250,242,.45);border-bottom-color:r
 }
 /* hero */
 .hero{padding:28px 0 18px}
-.page-bg{position:fixed;inset:0;z-index:-1;background-image:url("assets/back.jpg");background-size:cover;background-position:center 32%;background-repeat:no-repeat;opacity:0;transition:opacity .6s ease;pointer-events:none}
-body.has-page-bg .page-bg{opacity:1}
+.page-bg{position:fixed;inset:0;z-index:-1;background-image:url("assets/back.jpg");background-size:cover;background-position:center 32%;background-repeat:no-repeat;opacity:0;transition:opacity .55s ease;pointer-events:none}
+body.over-bg .page-bg{opacity:1}
 body.over-bg .hero-copy{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:var(--r-lg);padding:20px 22px;transition:background-color .55s ease}
 body.over-bg .hero p{color:var(--ink)}
 body.over-bg .hero h1{background-image:linear-gradient(100deg,#3E9B4F 0%,#1E6B34 55%,#4CAF62 100%)}
@@ -104,11 +104,12 @@ body.over-bg .search-label{background:rgba(255,255,255,.88);border-radius:var(--
 .hero-float .ff-label{font-size:.72rem;font-weight:900;color:var(--k-end)}
 .hero-float .ff-title{font-size:.85rem;font-weight:900;line-height:1.4}
 .hero-float .ff-date{font-size:.75rem;font-weight:700;color:var(--muted)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.hero-cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:var(--r-pill);font-weight:900;font-size:.9rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .12s,background .15s}
-.hero-cta a:hover{background:var(--surface-2)}
-.hero-cta a:active{transform:scale(.97)}
-.hero-cta a.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.home-cta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 18px}
+.home-cta a{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 18px;border-radius:var(--r-lg);font-weight:900;font-size:1.05rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .12s,background .15s}
+.home-cta a:hover{background:var(--surface-2);transform:translateY(-2px)}
+.home-cta a:active{transform:scale(.98)}
+.home-cta a.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+@media (max-width:560px){.home-cta a{font-size:.95rem;min-height:58px;padding:12px 10px}}
 @keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero [data-enter]{animation:heroIn .7s ease both}
 .hero [data-enter="2"]{animation-delay:.12s}
@@ -359,15 +360,16 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     </a>
     <span class="header-spacer"></span>
     <nav class="tabs" role="tablist" aria-label="表示の切り替え">
-      <button class="tab" role="tab" id="tab-cal" aria-controls="view-cal" aria-selected="true" data-tab="cal">カレンダー</button>
+      <button class="tab" role="tab" id="tab-home" aria-controls="view-home" aria-selected="true" data-tab="home">ホーム</button>
       <button class="tab" role="tab" id="tab-list" aria-controls="view-list" aria-selected="false" data-tab="list">タイムライン</button>
+      <button class="tab" role="tab" id="tab-cal" aria-controls="view-cal" aria-selected="false" data-tab="cal">カレンダー</button>
     </nav>
   </div>
 </header>
 
 <div class="page-bg" aria-hidden="true"></div>
 <main id="main">
-  <section class="hero wrap" id="top" data-enter>
+  <div id="view-home" role="tabpanel" aria-labelledby="tab-home">  <section class="hero wrap" id="top" data-enter>
     <div class="hero-split">
       <div class="hero-copy">
         <h1 data-enter><span class="nw">「40までにしたい10のこと」の</span><br /><span class="accent">発売日・予約締切・イベント</span>を一覧で。</h1>
@@ -375,10 +377,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
         <div class="hero-meta" data-enter="3">
           <span class="chip" id="meta-updated"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 更新日：--</span>
           <span class="chip" id="meta-count"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> 登録：--</span>
-        </div>
-        <div class="hero-cta" data-enter="3">
-          <a class="primary" href="#highlights-panel">注目の予定を見る</a>
-          <a href="#cal-panel">カレンダーを見る</a>
         </div>
       </div>
       <div class="hero-visual" data-fx="silk-folds" data-fx-seed="11" data-enter="2">
@@ -388,7 +386,21 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
     </div>
   </section>
 
-  <div class="wrap" id="view-cal" role="tabpanel" aria-labelledby="tab-cal">
+  <div class="wrap">
+    <nav class="home-cta" aria-label="主要な表示への移動">
+      <a class="primary" href="#highlights-panel" data-goto="highlights">注目の予定を見る</a>
+      <a href="#highlights-panel" data-goto="cal">カレンダーを見る</a>
+    </nav>
+
+    <section class="panel" aria-label="公式リンク集">
+      <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 公式リンク集</h2></div>
+      <div class="link-groups" id="link-groups"></div>
+      <div class="disclaimer">当サイトはファンによる非公式のスケジュールまとめサイトです。最新・正確な情報は必ず公式サイトや公式SNSをご確認ください。</div>
+    </section>
+  </div>
+  </div>
+
+  <div class="wrap" id="view-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
     <div class="toolbar">
       <div class="field">
         <label class="search-label" for="search">商品・イベント名で検索</label>
@@ -431,11 +443,6 @@ dialog#detail::backdrop{background:rgba(58,46,56,.45);backdrop-filter:blur(3px)}
       <p><a class="pill accent" href="#cal-panel" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">カレンダーで締切を確認する</a></p>
     </section>
 
-    <section class="panel" aria-label="公式リンク集">
-      <div class="section-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 公式リンク集</h2></div>
-      <div class="link-groups" id="link-groups"></div>
-      <div class="disclaimer">当サイトはファンによる非公式のスケジュールまとめサイトです。最新・正確な情報は必ず公式サイトや公式SNSをご確認ください。</div>
-    </section>
   </div>
 
   <div class="wrap" id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
@@ -504,7 +511,7 @@ const JST_MS = 9*60*60*1000;
 const state = {
   items: EMBEDDED.items.items || [],
   links: EMBEDDED.links,
-  view: "cal",
+  view: "home",
   month: null,
   listMonth: null,
   type: "all",
@@ -833,15 +840,22 @@ function toast(msg){
 function setView(v){
   state.view = v;
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === v)));
-  ["cal","list"].forEach(k => { document.getElementById("view-"+k).hidden = k !== v; });
+  ["home","list","cal"].forEach(k => { document.getElementById("view-"+k).hidden = k !== v; });
   if(v === "list") renderTimeline();
   if(v === "cal") renderCalendar();
-  document.body.classList.toggle("has-page-bg", v === "cal");
   updateOverBg();
 }
 
 // ---- events ----
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setView(t.dataset.tab)));
+document.querySelectorAll("[data-goto]").forEach(a => a.addEventListener("click", ev => {
+  ev.preventDefault();
+  setView("cal");
+  requestAnimationFrame(() => {
+    const target = document.getElementById(a.dataset.goto === "cal" ? "cal-panel" : "highlights-panel");
+    if(target) target.scrollIntoView({ block:"start" });
+  });
+}));
 document.querySelectorAll("#type-filter button, #type-filter-2 button").forEach(b => {
   b.addEventListener("click", () => {
     state.type = b.dataset.type;
@@ -896,10 +910,9 @@ detail.addEventListener("click", ev => { if(ev.target === detail) detail.close()
 document.getElementById("meta-updated").innerHTML = ic("calendar") + " 更新日：" + (EMBEDDED.items.updated_at || "--");
 document.getElementById("meta-count").innerHTML = ic("box") + " 登録：" + state.items.length + "件";
 renderDow(); renderLegend(); ensureMonth(); renderCalendar(); renderHighlights(); renderLinks();
-document.body.classList.add("has-page-bg");
 function updateOverBg(){
   const hero = document.getElementById("top");
-  const on = state.view === "cal" && hero && hero.getBoundingClientRect().bottom > 90;
+  const on = state.view === "home" && hero && hero.getBoundingClientRect().bottom > 90;
   document.body.classList.toggle("over-bg", !!on);
 }
 addEventListener("scroll", updateOverBg, { passive:true });
