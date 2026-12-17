@@ -1,0 +1,35 @@
+{
+  "id": "x-537978",
+  "type": "goods",
+  "category": "book",
+  "subcategory": "",
+  "title": "TVstation１号 お正月超特大号②",
+  "image_url": "https://pbs.twimg.com/media/HZQP6JPakAAUkBs.jpg?name=orig",
+  "image_credit": null,
+  "sales_type": "",
+  "location": null,
+  "schedule": {
+    "entry_start": null,
+    "entry_end": null,
+    "lottery_result": null,
+    "start_date": "2026-12-14",
+    "end_date": null
+  },
+  "urls": {
+    "official": null,
+    "store": null,
+    "ticket": null,
+    "x": "https://x.com/i/status/2131346024069537978"
+  },
+  "sources": [
+    {
+      "media": "公式X",
+      "label": "TVstation／テレビステーション(テレステ)／【公式】 の投稿",
+      "url": "https://x.com/i/status/2131346024069537978",
+      "checked_at": "2026-12-18",
+      "image_url": "https://pbs.twimg.com/media/HZQP6JPakAAUkBs.jpg?name=orig"
+    }
+  ],
+  "note": "",
+  "updated_at": "2026-12-18"
+}
