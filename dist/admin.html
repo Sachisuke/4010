@@ -58,6 +58,15 @@ details{margin-top:10px;font-size:.82rem;color:var(--muted)}
 details summary{cursor:pointer}
 code{background:#FFF3F8;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.78rem}
 .hint{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.xfetch{border:1px dashed #E8A8C4;background:#FFF7FA;border-radius:12px;padding:14px;margin-bottom:16px}
+.xfetch .row{margin-top:8px}
+.xfetch input[type=url]{flex:1;min-width:min(360px,100%);font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.xpreview{display:none;gap:12px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px}
+.xpreview.show{display:flex}
+.xpreview img{width:120px;height:90px;object-fit:cover;border-radius:8px;flex:none;background:var(--accent-2)}
+.xpreview .xp-meta{font-size:.75rem;color:var(--muted)}
+.xpreview .xp-text{font-size:.82rem;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
+.status.xstatus{color:var(--ink)}
 @media(max-width:600px){.item{flex-direction:column;align-items:stretch}.item .ops{justify-content:flex-end}}
 </style>
 </head>
@@ -91,6 +100,23 @@ code{background:#FFF3F8;border:1px solid var(--line);border-radius:6px;padding:1
 
   <section class="panel" id="editor" hidden>
     <h2 id="form-title">アイテム追加</h2>
+    <div class="xfetch">
+      <h3 style="margin-top:0">X（旧Twitter）から自動取得</h3>
+      <p class="hint" style="margin:0 0 8px">一次ソースのX投稿URLを貼り付けて「取得」を押すと、本文・投稿者・投稿日時・画像・本文中の日付などを取得して下の項目に入力します。取得できない項目は空欄のままです。内容を確認・修正してから「保存」で登録してください。</p>
+      <div class="row">
+        <input type="url" id="x-url" placeholder="https://x.com/username/status/1234567890" />
+        <button type="button" id="x-fetch" class="primary">Xから取得</button>
+      </div>
+      <p class="status xstatus" id="x-status"></p>
+      <div class="xpreview" id="x-preview">
+        <img id="x-preview-img" alt="" hidden />
+        <div>
+          <div class="xp-meta" id="x-preview-meta"></div>
+          <div class="xp-text" id="x-preview-text"></div>
+        </div>
+      </div>
+      <p class="hint">取得時は GitHub トークンは送信されません（投稿URLのIDだけを公開APIへ送ります）。既に入力済みの項目は原則上書きせず、空欄だけを埋めます。新規追加時は種別・カテゴリ・サブカテゴリの推定も入ります。</p>
+    </div>
     <form id="form">
       <div class="grid">
         <label class="field">ID（英小文字・数字・-・_）<input id="f-id" required placeholder="popup-shibuya" /></label>
@@ -401,6 +427,291 @@ $("#list").addEventListener("click", (ev) => {
 
 restoreSettings();
 clearForm();
+
+// ===== Xから自動取得 =====
+let xBusy = false;
+function xStatus(msg, ok){
+  const el = $("#x-status");
+  el.textContent = msg || "";
+  el.className = "status xstatus" + (ok === true ? " ok" : ok === false ? " err" : "");
+}
+function parseXUrl(raw){
+  const m = String(raw || "").trim().match(/(?:x\.com|twitter\.com)\/([^\/\s?#]+)\/status\/(\d+)/i);
+  if(!m) return null;
+  return { user: m[1], id: m[2], canonical: "https://x.com/" + m[1] + "/status/" + m[2] };
+}
+function normalizeMediaUrl(u){
+  if(!u) return "";
+  u = String(u);
+  if(u.indexOf("pbs.twimg.com/media/") !== -1){
+    u = u.split("?")[0].replace(/:(large|small|medium|thumb)$/, "") + "?name=orig";
+  }
+  return u;
+}
+async function fetchJson(url){
+  const res = await fetch(url);
+  if(!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+function pickImage(cands, card){
+  const list = (cands || []).filter(Boolean);
+  for(const u of list){ if(u.indexOf("/media/") !== -1) { return { image: normalizeMediaUrl(u), card: card || "" }; } }
+  for(const u of list){ if(u.indexOf("card_img") === -1) { return { image: normalizeMediaUrl(u), card: card || "" }; } }
+  return { image: "", card: normalizeMediaUrl(card || (list[0] || "")) };
+}
+async function fetchTweet(info){
+  const errors = [];
+  try {
+    const j = await fetchJson("https://api.fxtwitter.com/status/" + info.id);
+    const tw = j && j.tweet;
+    if(!tw) throw new Error("tweetなし");
+    const cands = [];
+    if(tw.media && Array.isArray(tw.media.all)) tw.media.all.forEach(m => { if(m && m.url) cands.push(m.url); });
+    if(tw.media && Array.isArray(tw.media.photos)) tw.media.photos.forEach(m => { if(m && m.url) cands.push(m.url); });
+    const picked = pickImage(cands, tw.card && tw.card.image && tw.card.image.url);
+    return { text: tw.text || "", authorName: (tw.author && tw.author.name) || "", screenName: (tw.author && tw.author.screen_name) || info.user, createdMs: tw.created_timestamp ? tw.created_timestamp * 1000 : 0, image: picked.image, cardImage: picked.card, api: "FxTwitter" };
+  } catch(e){ errors.push("FxTwitter: " + e.message); }
+  try {
+    const j = await fetchJson("https://api.vxtwitter.com/status/" + info.id);
+    const cands = [];
+    if(Array.isArray(j.media_extended)) j.media_extended.forEach(m => { if(m && m.type === "image" && m.url) cands.push(m.url); });
+    if(Array.isArray(j.mediaURLs)) j.mediaURLs.forEach(u => cands.push(u));
+    const picked = pickImage(cands, "");
+    return { text: j.text || "", authorName: j.user_name || "", screenName: j.user_screen_name || info.user, createdMs: j.date_epoch ? j.date_epoch * 1000 : 0, image: picked.image, cardImage: picked.card, api: "VxTwitter" };
+  } catch(e){ errors.push("VxTwitter: " + e.message); }
+  try {
+    const j = await fetchJson("https://publish.twitter.com/oembed?url=" + encodeURIComponent(info.canonical) + "&omit_script=1&dnt=1");
+    const div = document.createElement("div");
+    div.innerHTML = j.html || "";
+    const text = div.textContent || "";
+    const anchor = div.querySelector("a[href*='/status/']");
+    const dtext = anchor ? anchor.textContent : "";
+    const parsed = dtext ? Date.parse(dtext) : NaN;
+    return { text: text, authorName: j.author_name || "", screenName: info.user, createdMs: isNaN(parsed) ? 0 : parsed, image: "", cardImage: "", api: "X oEmbed（画像なし）" };
+  } catch(e){ errors.push("oEmbed: " + e.message); }
+  throw new Error(errors.join(" / "));
+}
+function jstDate(ms){
+  const d = new Date((ms || Date.now()) + 9 * 3600e3);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: d.getUTCHours(), mm: d.getUTCMinutes() };
+}
+function fmtJst(ms){
+  const p = jstDate(ms);
+  return p.y + "/" + String(p.m).padStart(2, "0") + "/" + String(p.d).padStart(2, "0") + " " + String(p.hh).padStart(2, "0") + ":" + String(p.mm).padStart(2, "0");
+}
+function cleanTitle(text){
+  const first = String(text || "").split("\n").map(s => s.trim()).filter(Boolean);
+  let cand = "";
+  for(const ln of first){
+    let s = ln.replace(/https?:\/\/\S+/g, "").replace(/#\S+/g, "").replace(/@[\w_]+/g, "");
+    s = s.replace(/^[\s\-−―〜～・。.:：、,，「『【（(>＞*☆★♪◆■●○※◎ˏˋˊˎ]+/g, "").trim();
+    s = s.replace(/[\s\-−―〜～・。.:：、,，」』】）)>＞*☆★♪◆■●○※◎ˏˋˊˎ]+$/g, "").trim();
+    if(s.length >= 4){ cand = s; break; }
+  }
+  const bracket = String(text || "").match(/【([^】]{3,60})】/);
+  if(bracket && (!cand || cand.length < 8)) cand = bracket[1];
+  cand = cand.replace(/\s+/g, " ").trim();
+  cand = cand.replace(/[【】]/g, "").trim();
+  if(cand.length > 70) cand = cand.slice(0, 70);
+  return cand;
+}
+function nearTime(text, dt){
+  const after = text.slice(dt.idx + dt.len, dt.idx + dt.len + 25);
+  let m = after.match(/^[^0-9]{0,6}(\d{1,2}):(\d{2})/) || after.match(/(\d{1,2}):(\d{2})/);
+  if(m) return String(m[1]).padStart(2, "0") + ":" + String(m[2]).padStart(2, "0");
+  m = after.match(/^[^0-9]{0,6}(\d{1,2})時(?:(\d{1,2})分)?/);
+  if(m) return String(m[1]).padStart(2, "0") + ":" + String(m[2] || "00").padStart(2, "0");
+  const before = text.slice(Math.max(0, dt.idx - 25), dt.idx);
+  m = before.match(/(\d{1,2}):(\d{2})[\s：:]*$/);
+  if(m) return String(m[1]).padStart(2, "0") + ":" + String(m[2]).padStart(2, "0");
+  m = before.match(/(\d{1,2})時(?:(\d{1,2})分)?[\s：:]*$/);
+  if(m) return String(m[1]).padStart(2, "0") + ":" + String(m[2] || "00").padStart(2, "0");
+  return "";
+}
+function findDates(text, base){
+  const out = []; const used = [];
+  function push(y, mo, d, idx, len){
+    if(mo < 1 || mo > 12 || d < 1 || d > 31) return;
+    for(const u of used){ if(idx >= u[0] && idx < u[0] + u[1]) return; }
+    used.push([idx, len]);
+    out.push({ y: y, m: mo, d: d, idx: idx, len: len });
+  }
+  let re = /(\d{4})年(\d{1,2})月(\d{1,2})日/g; let mm;
+  while((mm = re.exec(text))){ push(+mm[1], +mm[2], +mm[3], mm.index, mm[0].length); }
+  re = /(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/g;
+  while((mm = re.exec(text))){ push(+mm[1], +mm[2], +mm[3], mm.index, mm[0].length); }
+  re = /(\d{1,2})月(\d{1,2})日/g;
+  while((mm = re.exec(text))){ push(base.y, +mm[1], +mm[2], mm.index, mm[0].length); }
+  out.sort((a, b) => a.idx - b.idx);
+  return out;
+}
+function detectDates(text, base){
+  const dates = findDates(text, base);
+  const slots = {};
+  function fmt(dt, time){
+    const ds = String(dt.y).padStart(4, "0") + "-" + String(dt.m).padStart(2, "0") + "-" + String(dt.d).padStart(2, "0");
+    return time ? ds + "T" + time + ":00+09:00" : ds;
+  }
+  function put(slot, val){ if(val && !slots[slot]) slots[slot] = val; }
+  dates.forEach(dt => {
+    const kw = [
+      ["lottery_result", /当落発表|当落|抽選結果|結果発表/g],
+      ["entry_end", /締切|〆切|締め切り|申込期限|予約期限|応募期限|購入期限|期限/g],
+      ["entry_start", /受付開始|予約開始|予約受付|申込開始|申し込み開始|申し込み受付|受付は|受付中/g],
+      ["start_date", /発売日|発売開始|発売予定|発売|リリース|販売開始|公開開始/g],
+      ["end_date", /最終日|終了日|閉幕|会期終了/g],
+      ["start_date", /開催期間|会期|初日|開催日|開催/g]
+    ];
+    let bestSlot = "", bestDist = 46;
+    kw.forEach(([slot, re]) => {
+      let mm2;
+      while((mm2 = re.exec(text))){
+        const ks = mm2.index, ke = ks + mm2[0].length;
+        let dist = 0;
+        if(ke <= dt.idx) dist = dt.idx - ke;
+        else if(ks >= dt.idx + dt.len) dist = ks - (dt.idx + dt.len);
+        if(dist < bestDist){ bestDist = dist; bestSlot = slot; }
+      }
+    });
+    const c = bestSlot ? bestSlot : "";
+    const t = nearTime(text, dt);
+    if(c === "lottery_result") put("lottery_result", fmt(dt, t));
+    else if(c === "entry_end") put("entry_end", fmt(dt, t || "23:59"));
+    else if(c === "entry_start") put("entry_start", fmt(dt, t));
+    else if(c === "start_date") put("start_date", fmt(dt, t));
+    else if(c === "end_date") put("end_date", fmt(dt, t));
+  });
+  for(let i = 0; i + 1 < dates.length; i++){
+    const a = dates[i], b = dates[i + 1];
+    const between = text.slice(a.idx + a.len, b.idx);
+    if(b.idx - (a.idx + a.len) <= 90 && /[〜～\-－―]/.test(between)){
+      if(!slots.start_date) slots.start_date = fmt(a, nearTime(text, a));
+      if(!slots.end_date) slots.end_date = fmt(b, nearTime(text, b));
+    }
+  }
+  if(dates.length === 1 && !Object.keys(slots).length && /発売|開催|販売|公開/.test(text)){
+    slots.start_date = fmt(dates[0], nearTime(text, dates[0]));
+  }
+  return slots;
+}
+function detectKind(text){
+  const t = String(text || "");
+  if(/コラボカフェ|コンセプトカフェ|カフェ.*コラボ/.test(t)) return { type: "event", category: "event", subcategory: "コラボカフェ" };
+  if(/POP UP|ポップアップ/.test(t)) return { type: "event", category: "event", subcategory: "ポップアップストア" };
+  if(/ファンミーティング|ファンミーティング|オフ会|リアルイベント/.test(t)) return { type: "event", category: "event", subcategory: "ファンミーティング" };
+  if(/展覧会|展示会|原画展/.test(t)) return { type: "event", category: "event", subcategory: "展覧会" };
+  if(/オンライン|ライブ配信|生配信|配信イベント/.test(t) && !/会場|ホール|店舗|カフェ|劇場/.test(t)) return { type: "event", category: "event", subcategory: "オンライン配信" };
+  if(/Blu-ray|ブルーレイ|Blu‐ray|BD-BOX|Blu-ray BOX/i.test(t)) return { type: "goods", category: "disc", subcategory: "Blu-ray" };
+  if(/サウンドトラック|OST|オリジナル・サウンドトラック/.test(t)) return { type: "goods", category: "disc", subcategory: "CD" };
+  if(/アルバム|シングル|CD発売/.test(t)) return { type: "goods", category: "disc", subcategory: "CD" };
+  if(/コミックス|コミック第|最新刊|第\d+巻|単行本/.test(t)) return { type: "goods", category: "book", subcategory: "コミックス" };
+  if(/ファンブック|公式ビジュアルブック|ビジュアルブック/.test(t)) return { type: "goods", category: "book", subcategory: "ファンブック" };
+  if(/アクリルスタンド|アクスタ/.test(t)) return { type: "goods", category: "goods", subcategory: "アクリルスタンド" };
+  if(/キーホルダー/.test(t)) return { type: "goods", category: "goods", subcategory: "キーホルダー" };
+  if(/タペストリー/.test(t)) return { type: "goods", category: "goods", subcategory: "タペストリー" };
+  if(/開催|イベント|来場/.test(t)) return { type: "event", category: "event", subcategory: "" };
+  return null;
+}
+function detectSales(text){
+  const t = String(text || "");
+  if(/完全予約制/.test(t)) return "完全予約制";
+  if(/抽選制|抽選で/.test(t)) return "抽選制";
+  if(/受注生産/.test(t)) return "受注生産";
+  if(/先着/.test(t)) return "先着順";
+  if(/数量限定/.test(t)) return "数量限定";
+  if(/入場無料|入場は無料|無料入場/.test(t)) return "入場無料";
+  if(/予約制/.test(t)) return "予約制";
+  return "";
+}
+function detectArea(text){
+  const areas = ["渋谷", "池袋", "秋葉原", "梅田", "有楽町", "新宿", "横浜", "名古屋", "東京", "大阪", "京都", "福岡", "神奈川", "千葉", "埼玉", "愛知", "兵庫", "宮城", "北海道"];
+  const t = String(text || "");
+  let best = "", bestIdx = Infinity;
+  areas.forEach(a => { const i = t.indexOf(a); if(i >= 0 && i < bestIdx){ bestIdx = i; best = a; } });
+  return best;
+}
+function suggestId(kind, area, statusId){
+  const subEn = { "コラボカフェ": "cafe", "ポップアップストア": "popup", "ファンミーティング": "fanmeeting", "展覧会": "exhibition", "Blu-ray": "bluray", "CD": "cd", "コミックス": "comic", "ファンブック": "fanbook", "アクリルスタンド": "acrylic-stand", "キーホルダー": "keyholder", "タペストリー": "tapestry", "オンライン配信": "online-event" };
+  const areaEn = { "大阪": "osaka", "東京": "tokyo", "名古屋": "nagoya", "渋谷": "shibuya", "池袋": "ikebukuro", "福岡": "fukuoka", "梅田": "umeda" };
+  let base = "x";
+  if(kind && kind.subcategory && subEn[kind.subcategory]) base = subEn[kind.subcategory];
+  if(area && areaEn[area]) base += "-" + areaEn[area];
+  else base += "-" + String(statusId).slice(-6);
+  return base.replace(/[^a-z0-9-]/g, "").slice(0, 40);
+}
+function applyXFetch(info, data){
+  const filled = []; const skipped = [];
+  function setIfEmpty(elId, val, label, force){
+    if(val == null || val === "") return;
+    const el = $("#" + elId);
+    if(force || !el.value.trim()){ el.value = val; filled.push(label); }
+    else skipped.push(label);
+  }
+  const isNew = !originalId;
+  const title = cleanTitle(data.text);
+  setIfEmpty("f-title", title, "タイトル");
+  const kind = detectKind(data.text);
+  if(kind){
+    if(isNew){ $("#f-type").value = kind.type; filled.push("種別（推定）"); }
+    setIfEmpty("f-category", kind.category, "カテゴリ（推定）");
+    setIfEmpty("f-subcategory", kind.subcategory, "サブカテゴリ（推定）");
+  }
+  setIfEmpty("f-sales_type", detectSales(data.text), "販売形態（推定）");
+  const isEvent = (kind && kind.type === "event") || $("#f-type").value === "event";
+  if(isEvent) setIfEmpty("f-area", detectArea(data.text), "会場エリア（推定）");
+  const image = data.image || data.cardImage || "";
+  setIfEmpty("f-image_url", image, data.image ? "画像URL" : (data.cardImage ? "画像URL（カード画像）" : ""));
+  setIfEmpty("f-url-x", info.canonical, "公式X URL");
+  const base = jstDate(data.createdMs);
+  const slots = detectDates(data.text, base);
+  ["entry_start", "entry_end", "lottery_result", "start_date", "end_date"].forEach(k => setIfEmpty("f-" + k, slots[k] || "", k));
+  if(isNew && !$("#f-id").value.trim()){
+    $("#f-id").value = suggestId(kind, detectArea(data.text), info.id);
+    filled.push("ID候補（変更可）");
+  }
+  let sources = [];
+  try { sources = JSON.parse($("#f-sources").value || "[]"); if(!Array.isArray(sources)) sources = []; }
+  catch(e){ sources = []; skipped.push("一次ソース（既存JSONが不正のため置換）"); }
+  if(!sources.some(s => s && s.url === info.canonical)){
+    const src = { media: "公式X", label: data.authorName ? data.authorName + " の投稿" : "公式X投稿", url: info.canonical, checked_at: today() };
+    if(image) src.image_url = image;
+    sources.unshift(src);
+    $("#f-sources").value = JSON.stringify(sources, null, 2);
+    filled.push("一次ソース");
+  } else { skipped.push("一次ソース（登録済み）"); }
+  const prev = $("#x-preview");
+  const pimg = $("#x-preview-img");
+  if(image){ pimg.src = image; pimg.hidden = false; pimg.onerror = () => { pimg.hidden = true; }; }
+  else { pimg.hidden = true; pimg.removeAttribute("src"); }
+  $("#x-preview-meta").textContent = (data.authorName || "") + (data.screenName ? " (@" + data.screenName + ")" : "") + (data.createdMs ? " ・ " + fmtJst(data.createdMs) : "") + " ・ " + data.api;
+  $("#x-preview-text").textContent = data.text || "";
+  prev.classList.add("show");
+  return { filled: filled, skipped: skipped };
+}
+async function fetchX(){
+  if(xBusy || busy) return;
+  const info = parseXUrl($("#x-url").value);
+  if(!info){ xStatus("Xの投稿URLを入力してください（https://x.com/ユーザー名/status/数字）", false); return; }
+  xBusy = true;
+  const btn = $("#x-fetch");
+  btn.disabled = true;
+  xStatus("取得中… " + info.canonical);
+  try {
+    const data = await fetchTweet(info);
+    const res = applyXFetch(info, data);
+    const parts = [];
+    if(res.filled.length) parts.push("入力した項目: " + res.filled.join("、"));
+    if(res.skipped.length) parts.push("既存のため未入力: " + res.skipped.join("、"));
+    xStatus("取得しました（" + data.api + "）。" + parts.join("。") + "。内容を確認・修正して「保存」を押してください。取得できなかった項目は空欄です。", true);
+  } catch(e){
+    xStatus("取得できませんでした（" + e.message + "）。URLが正しいか、投稿が公開されているか確認してください。", false);
+  } finally {
+    xBusy = false;
+    btn.disabled = false;
+  }
+}
+$("#x-fetch").addEventListener("click", fetchX);
+$("#x-url").addEventListener("keydown", ev => { if(ev.key === "Enter"){ ev.preventDefault(); fetchX(); } });
 </script>
 </body>
 </html>
